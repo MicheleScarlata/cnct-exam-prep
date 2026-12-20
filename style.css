@@ -101,7 +101,7 @@ button:disabled { opacity: 0.4; cursor: default; }
 button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-fill); font-weight: 600; }
 button.plain { background: none; border-color: transparent; color: var(--muted); padding-inline: 0.5rem; margin-left: -0.5rem; }
 button.link { min-width: 2.75rem; justify-content: flex-start; min-height: 2.75rem; padding: 0; background: none; border: 0; color: var(--accent); font-size: var(--small); text-decoration: underline; text-underline-offset: 0.2em; }
-button.link.danger { color: var(--bad); white-space: nowrap; }
+button.link.danger { flex: none; color: var(--bad); white-space: nowrap; }
 /* Touch screens keep :hover after a tap, which would look like a selection */
 @media (hover: hover) {
   button:hover:not(:disabled), .choice:hover { border-color: var(--accent); }
