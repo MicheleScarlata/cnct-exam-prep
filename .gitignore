@@ -1,6 +1,9 @@
 # Plan (not committed)
 PLAN.md
 
+# Developer notes: local only
+DEVELOPMENT.md
+
 # Course material / past exams: kept local, not published
 sources/
 
@@ -9,3 +12,4 @@ sources/
 # Local tools
 .claude/
 .impeccable/
+PRODUCT.md
