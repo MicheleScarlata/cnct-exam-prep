@@ -165,6 +165,9 @@ function initSetup() {
     )
   );
 
+  // With no past exam questions there is nothing to choose between.
+  $("#source-field").hidden = !allQuestions.some((q) => q.source === "past");
+
   $("#opt-count").value = config.exam.numQuestions;
   $("#opt-minutes").value = config.exam.minutes;
 
