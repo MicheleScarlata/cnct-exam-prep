@@ -27,6 +27,8 @@ It works on both **computer and phone**, right in the browser. There is nothing 
 | `Enter` | start, or go to the next question |
 | `Q` | list of all questions (`Esc` closes it) |
 
+After a few answers, **Progress by topic** on the start page shows how you are doing in each topic, weakest first.
+
 Your progress is saved only in your browser, so it doesn't carry over between your phone and your computer.
 
 ## Topics

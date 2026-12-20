@@ -6,6 +6,7 @@ const STATS_KEY = "cnct-exam-prep:stats:v1";
 const SHOW_ANSWERS_KEY = "cnct-exam-prep:show-answers";
 const LETTERS = "ABCDEFGHI";
 const NEW_ISSUE_URL = "https://github.com/MicheleScarlata/cnct-exam-prep/issues/new";
+const WEAKEST_MIN_ANSWERS = 5; // fewer answers say too little about a topic
 const LOW_TIME = 300; // the timer turns red for the last 5 minutes
 const DEFAULT_EXAM = {
   numQuestions: 30, minutes: 60,
@@ -218,7 +219,41 @@ function refreshSetup() {
     ? `${ids.length}/${allQuestions.length} questions seen · ${answered} answers · ${Math.round((100 * (answered - wrong)) / answered)}% correct`
     : "";
   $("#btn-reset").hidden = !answered;
+  renderTopicProgress(answered > 0);
 }
+
+// All answers ever given, by topic: weakest first, topics never practised last.
+function renderTopicProgress(hasAnswers) {
+  $("#topic-progress").hidden = !hasAnswers;
+  if (!hasAnswers) return;
+  const topics = {};
+  for (const q of allQuestions) {
+    const t = (topics[q.topic] ||= { name: q.topic, questions: 0, seen: 0, answers: 0, correct: 0 });
+    const s = stats[q.id];
+    t.questions++;
+    if (!s?.seen) continue;
+    t.seen++;
+    t.answers += s.seen;
+    t.correct += s.seen - s.wrong;
+  }
+  const rate = (t) => (t.answers ? t.correct / t.answers : Infinity);
+  const rows = Object.values(topics).sort((a, b) =>
+    rate(a) === rate(b) ? a.name.localeCompare(b.name) : rate(a) - rate(b));
+  const pct = (t) => Math.round(100 * rate(t));
+
+  const weakest = rows.find((t) => t.answers >= WEAKEST_MIN_ANSWERS);
+  $("#topic-progress-summary").textContent =
+    weakest && weakest.correct < weakest.answers ? `Weakest: ${weakest.name}, ${pct(weakest)}% correct` : "";
+  $("#topic-progress-table").replaceChildren(
+    el("tr", {}, ["Topic", "Seen", "Correct", ""].map((text) => el("th", { text }))),
+    ...rows.map((t) => el("tr", {},
+      el("td", { text: t.name }),
+      el("td", { class: "num", text: `${t.seen}/${t.questions}` }),
+      el("td", { class: "num", text: t.answers ? `${pct(t)}%` : "–" }),
+      el("td", {}, topicBar(t.answers ? pct(t) : 0)))));
+}
+
+const topicBar = (pct) => el("div", { class: "bar" }, el("div", { style: `width:${pct}%` }));
 
 function filtersSummary(mode) {
   const source = { all: "All questions", past: "Past exams", ai: "AI-generated" }[$("input[name=source]:checked").value];
@@ -559,7 +594,7 @@ function finishSession() {
         return el("tr", {},
           el("td", { text: name }),
           el("td", { class: "num", text: `${t.correct}/${t.total} (${pct}%)` }),
-          el("td", {}, el("div", { class: "bar" }, el("div", { style: `width:${pct}%` }))));
+          el("td", {}, topicBar(pct)));
       })
   );
 

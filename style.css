@@ -171,6 +171,10 @@ input[type=radio], input[type=checkbox] { width: 1.15rem; height: 1.15rem; margi
 
 .start-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.25rem; }
 .start-row button { flex: none; min-width: 10rem; }
+#topic-progress { margin: 0 0 1rem; }
+#topic-progress .topics-table { margin-bottom: 1rem; }
+#topic-progress tr:last-child td { border-bottom: 0; }
+#topic-progress .bar { min-width: 2rem; }
 .footer-actions { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 
 .site-footer { padding-block: 1rem 2rem; color: var(--muted); font-size: var(--small); }

@@ -18,7 +18,7 @@
     applyTheme(savedTheme());
   </script>
   <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
   <svg hidden>
@@ -108,6 +108,11 @@
         <button type="button" class="primary" id="btn-start">Start</button>
       </div>
 
+      <details class="filters" id="topic-progress" hidden>
+        <summary>Progress by topic<span id="topic-progress-summary"></span></summary>
+        <table class="topics-table" id="topic-progress-table"></table>
+      </details>
+
       <div class="footer-actions">
         <span class="muted" id="stats-summary"></span>
         <button type="button" class="link danger" id="btn-reset">Reset progress</button>
@@ -190,6 +195,6 @@
     </form>
   </dialog>
 
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
