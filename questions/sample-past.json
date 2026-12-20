@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sample-past-01",
+    "source": "past",
+    "exam": "sample",
+    "topic": "Transport",
+    "question": "Which TCP flag is set in the first segment sent by a client to open a connection?",
+    "options": ["FIN", "SYN", "RST", "PSH"],
+    "answer": 1,
+    "explanation": "The three-way handshake starts with SYN, then the server replies SYN+ACK, then the client sends ACK."
+  },
+  {
+    "id": "sample-past-02",
+    "source": "past",
+    "exam": "sample",
+    "topic": "Transport",
+    "question": "What is the size of the UDP header?",
+    "options": ["20 bytes", "16 bytes", "8 bytes", "4 bytes"],
+    "answer": 2,
+    "explanation": "UDP has four 2-byte fields: source port, destination port, length and checksum, for 8 bytes in total."
+  },
+  {
+    "id": "sample-past-03",
+    "source": "past",
+    "exam": "sample",
+    "topic": "Addressing",
+    "question": "How many usable host addresses does an IPv4 /26 subnet provide?",
+    "options": ["64", "30", "126", "62"],
+    "answer": 3,
+    "explanation": "A /26 leaves 6 host bits, so 2^6 = 64 addresses. Minus the network and broadcast addresses, that is 62."
+  },
+  {
+    "id": "sample-past-04",
+    "source": "past",
+    "exam": "sample",
+    "topic": "Addressing",
+    "question": "Which of the following is a private IPv4 address?",
+    "options": ["172.20.1.1", "172.32.1.1", "192.169.0.1", "11.0.0.1"],
+    "answer": 0,
+    "explanation": "The private range 172.16.0.0/12 covers 172.16.0.0 to 172.31.255.255. 172.32.x.x and 192.169.x.x are public."
+  },
+  {
+    "id": "sample-past-05",
+    "source": "past",
+    "exam": "sample",
+    "topic": "Routing",
+    "question": "OSPF is an example of which kind of routing protocol?",
+    "options": ["Distance-vector", "Path-vector", "Link-state", "Static"],
+    "answer": 2,
+    "explanation": "OSPF floods link-state advertisements, and every router runs Dijkstra on the full topology map."
+  },
+  {
+    "id": "sample-past-06",
+    "source": "past",
+    "exam": "sample",
+    "topic": "Routing",
+    "question": "BGP is mainly used for:",
+    "options": [
+      "Routing inside a single LAN",
+      "Routing between autonomous systems",
+      "Resolving MAC addresses",
+      "Assigning IP addresses to hosts"
+    ],
+    "answer": 1,
+    "explanation": "BGP is the inter-domain (inter-AS) routing protocol of the Internet."
+  },
+  {
+    "id": "sample-past-07",
+    "source": "past",
+    "exam": "sample",
+    "topic": "Link layer",
+    "question": "ARP is used to find:",
+    "options": [
+      "The IPv4 address for a given MAC address",
+      "The IP address for a hostname",
+      "The process bound to a port",
+      "The MAC address for a given IPv4 address"
+    ],
+    "answer": 3,
+    "explanation": "ARP resolves a next-hop IPv4 address on the local link to its MAC address."
+  },
+  {
+    "id": "sample-past-08",
+    "source": "past",
+    "exam": "sample",
+    "topic": "Link layer",
+    "question": "What is the minimum size of an Ethernet frame (excluding preamble)?",
+    "options": ["64 bytes", "46 bytes", "128 bytes", "1500 bytes"],
+    "answer": 0,
+    "explanation": "The minimum is 64 bytes (46 bytes of payload plus 18 bytes of header and FCS), which collision detection needs on shared media."
+  }
+]

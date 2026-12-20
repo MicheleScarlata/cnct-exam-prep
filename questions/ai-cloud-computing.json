@@ -1,0 +1,272 @@
+[
+  {
+    "id": "ai-cloud-computing-01",
+    "source": "ai",
+    "topic": "Cloud Computing",
+    "question": "A company buys new servers only after the existing ones are saturated. Which capacity strategy is it using?",
+    "options": [
+      "Lag strategy",
+      "Lead strategy",
+      "Match strategy",
+      "Elastic strategy"
+    ],
+    "answer": 0,
+    "explanation": "Lead adds capacity before demand grows, and match adds it in small steps as demand grows. (Notes, section 6.3)",
+    "verified": false
+  },
+  {
+    "id": "ai-cloud-computing-02",
+    "source": "ai",
+    "topic": "Cloud Computing",
+    "question": "How does moving to a public cloud change the costs of a company?",
+    "options": [
+      "Operational expenses become capital expenses",
+      "Capital expenses become operational expenses",
+      "Fixed costs increase and variable costs disappear",
+      "Costs no longer depend on actual usage"
+    ],
+    "answer": 1,
+    "explanation": "Instead of buying hardware in advance, the company pays for the resources it uses. (Notes, section 6.4)",
+    "verified": false
+  },
+  {
+    "id": "ai-cloud-computing-03",
+    "source": "ai",
+    "topic": "Cloud Computing",
+    "question": "Which operation is an example of scaling out?",
+    "options": [
+      "Replacing a server with a more powerful one",
+      "Doubling the memory of a virtual server",
+      "Adding three more virtual servers of the same type",
+      "Moving a server to another data center"
+    ],
+    "answer": 2,
+    "explanation": "Scaling out is horizontal. Replacing a resource with a more powerful one is vertical scaling, or scaling up. (Notes, section 6.7)",
+    "verified": false
+  },
+  {
+    "id": "ai-cloud-computing-04",
+    "source": "ai",
+    "topic": "Cloud Computing",
+    "question": "Why is vertical scaling less common than horizontal scaling in the cloud?",
+    "options": [
+      "It requires the application to be distributed",
+      "It often needs downtime and has hardware limits",
+      "It needs many more servers of the same type",
+      "It can't reduce the capacity of a resource"
+    ],
+    "answer": 1,
+    "explanation": "Horizontal scaling adds independent instances without interrupting the service. (Notes, section 6.7)",
+    "verified": false
+  },
+  {
+    "id": "ai-cloud-computing-05",
+    "source": "ai",
+    "topic": "Cloud Computing",
+    "question": "A company develops a service and deploys it in a provider's cloud. Who is the cloud service owner?",
+    "options": [
+      "The cloud provider that hosts it",
+      "The users who access the service",
+      "The cloud carrier that connects them",
+      "The company that developed it"
+    ],
+    "answer": 3,
+    "explanation": "Ownership is legal and administrative control over the service, regardless of where it is hosted. (Notes, section 6.11)",
+    "verified": false
+  },
+  {
+    "id": "ai-cloud-computing-06",
+    "source": "ai",
+    "topic": "Cloud Computing",
+    "question": "A cloud broker chooses at each moment the cheapest among several equivalent providers. What is this service called?",
+    "options": [
+      "Service aggregation",
+      "Service intermediation",
+      "Service auditing",
+      "Service arbitrage"
+    ],
+    "answer": 3,
+    "explanation": "Aggregation combines several services into one. Intermediation adds capabilities, such as identity management, to an existing service. (Notes, section 6.13)",
+    "verified": false
+  },
+  {
+    "id": "ai-cloud-computing-07",
+    "source": "ai",
+    "topic": "Cloud Computing",
+    "question": "What is the role of the cloud carrier?",
+    "options": [
+      "Moving virtual machines between data centers",
+      "Providing the connectivity between consumers and providers",
+      "Checking independently the security of the provider",
+      "Negotiating contracts on behalf of the consumer"
+    ],
+    "answer": 1,
+    "explanation": "This role is usually filled by telecom operators. Independent checks are done by the cloud auditor. (Notes, section 6.13)",
+    "verified": false
+  },
+  {
+    "id": "ai-cloud-computing-08",
+    "source": "ai",
+    "topic": "Cloud Computing",
+    "question": "What does the on-demand usage characteristic mean?",
+    "options": [
+      "A consumer gets resources without contacting provider staff",
+      "A consumer can use a service from any type of device",
+      "A consumer pays only for the resources actually used",
+      "A consumer shares the same resources with others"
+    ],
+    "answer": 0,
+    "explanation": "Access from any device is ubiquitous access, paying for actual use is measured usage, and sharing resources is multitenancy. (Notes, section 6.15)",
+    "verified": false
+  },
+  {
+    "id": "ai-cloud-computing-09",
+    "source": "ai",
+    "topic": "Cloud Computing",
+    "question": "What is multitenancy?",
+    "options": [
+      "One instance serves several consumers, kept isolated",
+      "One consumer uses the services of several providers",
+      "Each consumer has a dedicated instance of the service",
+      "Several providers share the cost of a data center"
+    ],
+    "answer": 0,
+    "explanation": "It is typically implemented with virtualization, containers or isolation inside the application. (Notes, section 6.15)",
+    "verified": false
+  },
+  {
+    "id": "ai-cloud-computing-10",
+    "source": "ai",
+    "topic": "Cloud Computing",
+    "question": "Is measured usage useful in a private cloud where departments are not billed?",
+    "options": [
+      "Yes, it supports capacity planning and monitoring",
+      "Yes, because billing is required by every cloud model",
+      "No, because it is used only to charge consumers",
+      "No, because private clouds have unlimited resources"
+    ],
+    "answer": 0,
+    "explanation": "Measurements also help with optimisation, transparency and governance. (Notes, section 6.15)",
+    "verified": false
+  },
+  {
+    "id": "ai-cloud-computing-11",
+    "source": "ai",
+    "topic": "Cloud Computing",
+    "question": "In a private cloud, who are the cloud provider and the cloud consumers?",
+    "options": [
+      "Two independent companies with a contract",
+      "A public provider and a single company",
+      "Different departments of the same organization",
+      "A group of organizations with shared goals"
+    ],
+    "answer": 2,
+    "explanation": "One department runs the cloud and the others use it. (Notes, section 6.16)",
+    "verified": false
+  },
+  {
+    "id": "ai-cloud-computing-12",
+    "source": "ai",
+    "topic": "Cloud Computing",
+    "question": "Several hospitals with the same legal requirements share one cloud, closed to everyone else. Which model is it?",
+    "options": [
+      "Public cloud",
+      "Private cloud",
+      "Hybrid cloud",
+      "Community cloud"
+    ],
+    "answer": 3,
+    "explanation": "The infrastructure is shared among several organizations, but membership is restricted. (Notes, section 6.16)",
+    "verified": false
+  },
+  {
+    "id": "ai-cloud-computing-13",
+    "source": "ai",
+    "topic": "Cloud Computing",
+    "question": "A bank keeps customer data in its private cloud and uses a public cloud to handle peaks in its website traffic. Which model is it?",
+    "options": [
+      "Hybrid cloud",
+      "Community cloud",
+      "Multitenant cloud",
+      "Public cloud"
+    ],
+    "answer": 0,
+    "explanation": "A hybrid cloud combines two or more deployment models, often to separate sensitive data from other workloads. (Notes, section 6.16)",
+    "verified": false
+  },
+  {
+    "id": "ai-cloud-computing-14",
+    "source": "ai",
+    "topic": "Cloud Computing",
+    "question": "In IaaS, who installs security patches on the operating system of a virtual server?",
+    "options": [
+      "The cloud provider",
+      "The cloud consumer",
+      "The cloud carrier",
+      "The cloud auditor"
+    ],
+    "answer": 1,
+    "explanation": "In IaaS the provider manages networking, storage, servers and virtualization. Everything from the operating system up belongs to the consumer. (Notes, section 6.17)",
+    "verified": false
+  },
+  {
+    "id": "ai-cloud-computing-15",
+    "source": "ai",
+    "topic": "Cloud Computing",
+    "question": "In PaaS, what does the consumer still manage?",
+    "options": [
+      "Operating system and middleware",
+      "Applications and data",
+      "Runtime and virtualization",
+      "Servers and storage"
+    ],
+    "answer": 1,
+    "explanation": "The provider manages everything up to and including the runtime. (Notes, section 6.17)",
+    "verified": false
+  },
+  {
+    "id": "ai-cloud-computing-16",
+    "source": "ai",
+    "topic": "Cloud Computing",
+    "question": "A team wants to deploy its own code without managing servers or operating systems, and needs no low-level control. Which model fits best?",
+    "options": [
+      "IaaS",
+      "SaaS",
+      "PaaS",
+      "On-premise"
+    ],
+    "answer": 2,
+    "explanation": "IaaS would leave the operating system to the team, and SaaS offers finished software instead of a place to run custom code. (Notes, section 6.17)",
+    "verified": false
+  },
+  {
+    "id": "ai-cloud-computing-17",
+    "source": "ai",
+    "topic": "Cloud Computing",
+    "question": "Which list goes from the most to the least control for the consumer?",
+    "options": [
+      "SaaS, PaaS, IaaS",
+      "PaaS, IaaS, SaaS",
+      "IaaS, PaaS, SaaS",
+      "IaaS, SaaS, PaaS"
+    ],
+    "answer": 2,
+    "explanation": "IaaS gives administrative control of the virtual infrastructure, while SaaS only exposes the front end and its settings. (Notes, section 6.17)",
+    "verified": false
+  },
+  {
+    "id": "ai-cloud-computing-18",
+    "source": "ai",
+    "topic": "Cloud Computing",
+    "question": "Which of these is an example of SaaS?",
+    "options": [
+      "Amazon EC2",
+      "Google App Engine",
+      "Rackspace Hosting",
+      "Gmail"
+    ],
+    "answer": 3,
+    "explanation": "EC2 and Rackspace are IaaS, and App Engine is PaaS. (Notes, section 6.17)",
+    "verified": false
+  }
+]

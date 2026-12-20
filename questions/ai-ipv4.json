@@ -1,0 +1,212 @@
+[
+  {
+    "id": "ai-ipv4-01",
+    "source": "ai",
+    "topic": "IPv4",
+    "question": "A host has address 10.0.0.150 with netmask 255.255.255.192. What is the directed broadcast address of its network?",
+    "options": [
+      "10.0.0.255",
+      "10.0.0.159",
+      "10.0.0.192",
+      "10.0.0.191"
+    ],
+    "answer": 3,
+    "explanation": "255.255.255.192 is a /26, so blocks are 64 addresses wide. 150 falls in 128–191, so the broadcast address is 10.0.0.191. (Notes, section 1.7)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv4-02",
+    "source": "ai",
+    "topic": "IPv4",
+    "question": "Which of these is a valid network identifier?",
+    "options": [
+      "130.192.1.4/29",
+      "130.192.1.24/28",
+      "130.192.1.1/30",
+      "130.192.1.16/29"
+    ],
+    "answer": 3,
+    "explanation": "All host bits must be 0. A /29 block starts at multiples of 8, so .16 is valid. .4/29, .24/28 and .1/30 all have a host bit set to 1. (Notes, section 1.4)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv4-03",
+    "source": "ai",
+    "topic": "IPv4",
+    "question": "Which netmask corresponds to the prefix length /23?",
+    "options": [
+      "255.255.255.128",
+      "255.255.254.0",
+      "255.255.252.0",
+      "255.255.253.0"
+    ],
+    "answer": 1,
+    "explanation": "23 bits set to 1 are two full bytes plus 7 bits, and 7 leading ones in a byte give 254. 253 is not a valid netmask byte at all. (Notes, section 1.4)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv4-04",
+    "source": "ai",
+    "topic": "IPv4",
+    "question": "A LAN must host 100 end systems and one router interface. What is the smallest IPv4 block that fits it?",
+    "options": [
+      "/26",
+      "/24",
+      "/27",
+      "/25"
+    ],
+    "answer": 3,
+    "explanation": "100 hosts + 1 router + network and broadcast addresses = 103 addresses. The next power of two is 128, which is a /25. (Notes, section 1.7)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv4-05",
+    "source": "ai",
+    "topic": "IPv4",
+    "question": "A router has routes for 0.0.0.0/0, 130.192.0.0/16, 130.192.3.0/24 and 130.192.3.8/30. Which one does it use for a packet to 130.192.3.12?",
+    "options": [
+      "130.192.3.8/30",
+      "130.192.3.0/24",
+      "130.192.0.0/16",
+      "0.0.0.0/0"
+    ],
+    "answer": 1,
+    "explanation": "130.192.3.8/30 only covers .8 to .11, so it doesn't match .12. Among the routes that do match, the longest prefix is the /24. (Notes, section 1.6)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv4-06",
+    "source": "ai",
+    "topic": "IPv4",
+    "question": "What happens to a packet sent to 255.255.255.255?",
+    "options": [
+      "It reaches all hosts on the local network and is never forwarded by routers",
+      "It reaches all hosts of every network in the same autonomous system",
+      "It is forwarded by routers only if directed broadcasts are enabled",
+      "It is processed inside the sending host and never reaches the network"
+    ],
+    "answer": 0,
+    "explanation": "This is the limited broadcast address. Router configuration matters for directed broadcasts, and staying inside the host describes loopback. (Notes, section 1.2)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv4-07",
+    "source": "ai",
+    "topic": "IPv4",
+    "question": "Which statement about the IPv4 addresses 127.0.0.0 to 127.255.255.255 is correct?",
+    "options": [
+      "They refer to the device itself and their traffic never reaches the network",
+      "They are private addresses that need NAT to reach the Internet",
+      "They are assigned automatically when no DHCP server answers",
+      "They identify multicast groups limited to the local link"
+    ],
+    "answer": 0,
+    "explanation": "The whole 127 range is reserved for loopback, not just 127.0.0.1. (Notes, section 1.2)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv4-08",
+    "source": "ai",
+    "topic": "IPv4",
+    "question": "In classful addressing, to which class does 172.16.5.1 belong?",
+    "options": [
+      "Class B",
+      "Class A",
+      "Class C",
+      "Class D"
+    ],
+    "answer": 0,
+    "explanation": "Class B addresses start with the bits 10, so the first byte is between 128 and 191. (Notes, section 1.3)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv4-09",
+    "source": "ai",
+    "topic": "IPv4",
+    "question": "Which range contains the IPv4 multicast addresses?",
+    "options": [
+      "192.0.0.0 to 223.255.255.255",
+      "224.0.0.0 to 239.255.255.255",
+      "240.0.0.0 to 255.255.255.255",
+      "169.254.0.0 to 169.254.255.255"
+    ],
+    "answer": 1,
+    "explanation": "Multicast is class D, whose first four bits are 1110. (Notes, section 1.8)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv4-10",
+    "source": "ai",
+    "topic": "IPv4",
+    "question": "In IPv4 multicast, who decides whether a host receives the traffic of a group?",
+    "options": [
+      "The receiving host, by joining the group",
+      "The source, by listing the receivers in the packet",
+      "The DHCP server, when it assigns the address",
+      "The first router, based on its unicast routing table"
+    ],
+    "answer": 0,
+    "explanation": "Membership is initiated by the receiver, which makes the reach of multicast traffic harder to control. (Notes, section 1.8)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv4-11",
+    "source": "ai",
+    "topic": "IPv4",
+    "question": "What is IGMP used for?",
+    "options": [
+      "Exchanging multicast routes between different autonomous systems",
+      "Mapping multicast IP addresses to unicast MAC addresses",
+      "Letting routers learn which multicast groups have members on a local network",
+      "Reserving bandwidth along the path of a multicast stream"
+    ],
+    "answer": 2,
+    "explanation": "Hosts report their memberships with IGMP. Building distribution trees between routers is the job of multicast routing protocols. (Notes, section 1.8)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv4-12",
+    "source": "ai",
+    "topic": "IPv4",
+    "question": "How many bits of an IPv4 multicast address are copied into the corresponding Ethernet multicast address?",
+    "options": [
+      "The 24 least significant bits",
+      "The 28 bits after the class D prefix",
+      "The 23 least significant bits",
+      "All 32 bits"
+    ],
+    "answer": 2,
+    "explanation": "The first 25 bits of the MAC address are fixed (01-00-5E plus a 0 bit), which leaves 23 bits for the group. (Notes, section 1.8)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv4-13",
+    "source": "ai",
+    "topic": "IPv4",
+    "question": "Because only part of a multicast IP address is copied into the MAC address, how many IPv4 groups share the same Ethernet multicast address?",
+    "options": [
+      "1",
+      "16",
+      "32",
+      "256"
+    ],
+    "answer": 2,
+    "explanation": "A group is identified by 28 bits but only 23 are copied, so 2^(28−23) = 32 groups map to the same MAC address. (Notes, section 1.8)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv4-14",
+    "source": "ai",
+    "topic": "IPv4",
+    "question": "Three LANs need 128, 64 and 4 addresses. What is the smallest single prefix that can contain all three blocks?",
+    "options": [
+      "/25",
+      "/24",
+      "/23",
+      "/26"
+    ],
+    "answer": 1,
+    "explanation": "The total is 196 addresses, and the next power of two is 256, which is a /24. (Notes, section 1.7)",
+    "verified": false
+  }
+]

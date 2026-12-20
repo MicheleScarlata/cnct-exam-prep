@@ -1,0 +1,422 @@
+[
+  {
+    "id": "ai-ipv6-01",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "What is the main reason why IPv6 was designed?",
+    "options": [
+      "IPv4 can't carry encrypted traffic",
+      "IPv4 routers can't forward multicast",
+      "The IPv4 address space is too small",
+      "IPv4 doesn't work over Ethernet above 1 Gbps"
+    ],
+    "answer": 2,
+    "explanation": "IPv6 has other goals too, such as autoconfiguration and mobility, but the larger address space is the fundamental one. (Notes, section 3.1)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-02",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "Which of these is a drawback of NAT?",
+    "options": [
+      "Each internal host needs its own public address",
+      "Internal hosts can't use private addresses",
+      "External hosts can't normally start connections to internal hosts",
+      "Routers outside the network must store the translation table"
+    ],
+    "answer": 2,
+    "explanation": "NAT breaks end-to-end reachability unless port forwarding is configured. The translation table is kept by the NAT device itself. (Notes, section 3.3)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-03",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "Which address is a valid compressed form of 1080:0000:0000:0007:0200:A00C:3423:A089?",
+    "options": [
+      "1080::7:200:A00C:3423:A089",
+      "1080::7:2:A00C:3423:A089",
+      "1080:0:7:200:A00C:3423:A089",
+      "1080::7::200:A00C:3423:A089"
+    ],
+    "answer": 0,
+    "explanation": "Only leading zeros can be dropped, so 0200 becomes 200 and not 2. The double colon can appear only once. (Notes, section 3.8)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-04",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "Why can the double colon :: appear only once in an IPv6 address?",
+    "options": [
+      "Otherwise the address would be longer than 128 bits",
+      "Because the second one is reserved for the prefix length",
+      "Otherwise the number of zero groups each one replaces would be ambiguous",
+      "Because routers read only the first 64 bits"
+    ],
+    "answer": 2,
+    "explanation": "With a single ::, the missing groups are always 8 minus the ones that are written. (Notes, section 3.8)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-05",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "How many all-zero groups does :: replace in 2001:db8::1:0:5?",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "Five groups are written (2001, db8, 1, 0, 5), and an address has eight. (Notes, section 3.8)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-06",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "How long is the interface identifier in the most common IPv6 unicast configuration?",
+    "options": [
+      "48 bits",
+      "32 bits",
+      "128 bits",
+      "64 bits"
+    ],
+    "answer": 3,
+    "explanation": "A /64 prefix leaves 64 bits, which is what stateless autoconfiguration expects. (Notes, section 3.9)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-07",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "In IPv6, what does it mean that two hosts are on-link?",
+    "options": [
+      "They share the same prefix and communicate directly",
+      "They have a common router as default gateway",
+      "They are connected to the same switch port",
+      "They both have a global unicast address"
+    ],
+    "answer": 0,
+    "explanation": "Off-link hosts have different prefixes and need a router. (Notes, section 3.9)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-08",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "Which prefix identifies IPv6 multicast addresses?",
+    "options": [
+      "FE80::/10",
+      "FC00::/7",
+      "2000::/3",
+      "FF00::/8"
+    ],
+    "answer": 3,
+    "explanation": "FE80 is link-local, FC00::/7 is unique local, and 2000::/3 is global unicast. (Notes, section 3.10)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-09",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "Which IPv6 address can never be forwarded by a router to another link?",
+    "options": [
+      "2001:db8::1",
+      "FD00::1",
+      "FF0E::1",
+      "FE80::1"
+    ],
+    "answer": 3,
+    "explanation": "Link-local addresses work only within their own link. FD00::1 can be routed inside a private network, and FF0E is multicast with global scope. (Notes, section 3.10)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-10",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "Which IPv6 addresses play the same role as the private IPv4 addresses?",
+    "options": [
+      "Link-local addresses (FE80)",
+      "Unique local addresses (FC00::/7)",
+      "Global unicast addresses (2000::/3)",
+      "IPv4-mapped addresses (::ffff:0:0/96)"
+    ],
+    "answer": 1,
+    "explanation": "They are meant for private networks and are not routed on the Internet. Site-local addresses (FEC0::/10) had a similar role but are deprecated. (Notes, section 3.10)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-11",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "When is the unspecified address :: used?",
+    "options": [
+      "As source address, when a host has no address yet",
+      "As destination address, to reach all nodes on the link",
+      "As default gateway, when no router is present",
+      "As source address of packets sent to loopback"
+    ],
+    "answer": 0,
+    "explanation": "A typical case is duplicate address detection. It can't be a destination or be assigned to an interface. (Notes, section 3.10)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-12",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "What happens to a packet sent to an anycast address?",
+    "options": [
+      "It is delivered to all the interfaces that have that address",
+      "It is delivered to a random interface on the local link",
+      "It is delivered to the router that announced the prefix",
+      "It is delivered to the nearest of the interfaces that have that address"
+    ],
+    "answer": 3,
+    "explanation": "Nearest is meant in terms of routing. Delivery to all members is multicast. (Notes, section 3.10)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-13",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "A host has address 2001:db8::AB:1234:5678. What is its solicited-node multicast address?",
+    "options": [
+      "FF02::1:FF12:3456",
+      "FF02::1:FF34:5678",
+      "FF02::1:1234:5678",
+      "FF02::AB:1234:5678"
+    ],
+    "answer": 1,
+    "explanation": "The prefix FF02::1:FF00:0/104 is completed with the last 24 bits of the unicast address, here 34:5678. (Notes, section 3.17)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-14",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "Which Ethernet address carries a packet for the multicast address FF02::1:FF00:100?",
+    "options": [
+      "33-33-FF-00-01-00",
+      "01-00-5E-00-01-00",
+      "FF-FF-FF-FF-FF-FF",
+      "33-33-00-00-01-00"
+    ],
+    "answer": 0,
+    "explanation": "The prefix 33-33 is followed by the last 32 bits of the IPv6 address, here FF00:0100. 01-00-5E is used by IPv4 multicast. (Notes, section 3.17)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-15",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "Which protocol takes over the roles of ARP and IGMP in IPv6?",
+    "options": [
+      "ICMPv6",
+      "DHCPv6",
+      "IPsec",
+      "OSPFv3"
+    ],
+    "answer": 0,
+    "explanation": "Neighbor discovery replaces ARP and multicast listener messages replace IGMP. Both are ICMPv6 messages. (Notes, section 3.11)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-16",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "What is the advantage of neighbor solicitation over an ARP request?",
+    "options": [
+      "It is sent in unicast, so no other host receives it",
+      "It doesn't need a reply from the target host",
+      "It crosses routers, so it works between subnets",
+      "It is sent to a small multicast group instead of all hosts"
+    ],
+    "answer": 3,
+    "explanation": "The solicited-node group usually contains only the target, so other hosts' network cards can filter the frame. (Notes, section 3.17)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-17",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "What is the size of the main IPv6 header?",
+    "options": [
+      "20 bytes, fixed",
+      "20 to 60 bytes",
+      "40 to 80 bytes",
+      "40 bytes, fixed"
+    ],
+    "answer": 3,
+    "explanation": "Optional functions are moved to extension headers, so no header length field is needed. (Notes, section 3.14)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-18",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "Which IPv4 header field has no equivalent in the main IPv6 header?",
+    "options": [
+      "Time to live",
+      "Version",
+      "Header checksum",
+      "Protocol"
+    ],
+    "answer": 2,
+    "explanation": "Time to live becomes hop limit and protocol becomes next header. The checksum was removed, so routers no longer recompute it. (Notes, section 3.14)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-19",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "An IPv6 router receives a packet larger than the MTU of the next link. What does it do?",
+    "options": [
+      "It discards the packet and sends an ICMPv6 Packet Too Big message",
+      "It fragments the packet and forwards the fragments",
+      "It forwards the packet with a fragment extension header",
+      "It discards the packet without notifying anyone"
+    ],
+    "answer": 0,
+    "explanation": "In IPv6 only the source can fragment. The message tells it which size to use. (Notes, section 3.14)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-20",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "Which extension header must be processed by every router on the path?",
+    "options": [
+      "Fragment",
+      "Hop-by-hop options",
+      "Authentication header",
+      "Destination options"
+    ],
+    "answer": 1,
+    "explanation": "For this reason it must come immediately after the main header. (Notes, section 3.16)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-21",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "What does ESP provide that AH does not?",
+    "options": [
+      "Integrity of the payload",
+      "Confidentiality of the payload",
+      "Authenticity of the sender",
+      "Protection against fragmentation"
+    ],
+    "answer": 1,
+    "explanation": "AH covers authenticity and integrity. ESP also encrypts the payload. (Notes, section 3.16)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-22",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "What is the main limit of the dual-stack approach?",
+    "options": [
+      "IPv6 packets must be encapsulated in IPv4",
+      "Each host still needs an IPv4 address",
+      "IPv4-only servers can't be reached",
+      "Routers need only one routing table"
+    ],
+    "answer": 1,
+    "explanation": "Dual stack doesn't reduce the demand for IPv4 addresses, and it duplicates routing tables, protocols and access lists. (Notes, section 3.12)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-23",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "Two IPv6 networks are connected only by an IPv4 network. Which technique lets them communicate?",
+    "options": [
+      "Stateless autoconfiguration on both networks",
+      "Dual stack on the hosts of only one network",
+      "Tunneling, with IPv6 packets carried inside IPv4 packets",
+      "Duplicate address detection across the IPv4 network"
+    ],
+    "answer": 2,
+    "explanation": "The IPv4 network sees only ordinary IPv4 packets, with protocol number 41 for direct encapsulation. (Notes, section 3.12)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-24",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "A network card has MAC address 00-11-22-33-44-55. What is the EUI-64 interface identifier?",
+    "options": [
+      "0011:22FF:FE33:4455",
+      "0211:22FF:FE33:4455",
+      "0011:2233:4455:FFFE",
+      "0211:2233:FFFE:4455"
+    ],
+    "answer": 1,
+    "explanation": "FF-FE is inserted in the middle and the seventh bit of the first byte is inverted, so 00 becomes 02. (Notes, section 3.25)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-25",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "Which problem do the IPv6 privacy extensions address?",
+    "options": [
+      "Router advertisements can be read by all hosts on the link",
+      "Global addresses expose the content of the packets",
+      "A MAC-based interface identifier makes a device traceable across networks",
+      "DHCPv6 servers store the names of their clients"
+    ],
+    "answer": 2,
+    "explanation": "They use temporary interface identifiers that change over time. (Notes, section 3.26)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-26",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "How does a host form its global address with stateless autoconfiguration?",
+    "options": [
+      "It asks a DHCPv6 server for a complete address",
+      "It converts its IPv4 address into an IPv6 address",
+      "It picks an address and registers it in the DNS",
+      "It joins a router's prefix and its own interface identifier"
+    ],
+    "answer": 3,
+    "explanation": "The prefix arrives in ICMPv6 router advertisements, so no DHCP server is needed for the address. (Notes, section 3.24)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-27",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "A router advertisement has flags M = 0 and O = 1. What do hosts do?",
+    "options": [
+      "They get both the address and the other settings from DHCPv6",
+      "They create their own address and get other settings, like DNS, from DHCPv6",
+      "They get the address from DHCPv6 and ignore the other settings",
+      "They create their own address and never contact DHCPv6"
+    ],
+    "answer": 1,
+    "explanation": "This is stateless DHCPv6. M = 1 would mean getting addresses from DHCPv6. (Notes, section 3.33)",
+    "verified": false
+  },
+  {
+    "id": "ai-ipv6-28",
+    "source": "ai",
+    "topic": "IPv6",
+    "question": "How does a host check that an address it wants to use is unique on the link?",
+    "options": [
+      "It sends a neighbor solicitation for that address and waits for no answer",
+      "It sends an echo request to all nodes and compares the replies",
+      "It asks the router for the list of addresses in use",
+      "It sends a router solicitation with that address as source"
+    ],
+    "answer": 0,
+    "explanation": "If nobody answers within the timeout, typically one second, the address is considered unique. (Notes, section 3.30)",
+    "verified": false
+  }
+]

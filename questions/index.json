@@ -1,0 +1,23 @@
+{
+  "title": "CNCT Exam Prep",
+  "files": [
+    "ai-ipv4.json",
+    "ai-routing.json",
+    "ai-ipv6.json",
+    "ai-lans-vlans.json",
+    "ai-qos.json",
+    "ai-cloud-computing.json",
+    "ai-virtualization.json",
+    "ai-containers.json",
+    "ai-network-softwarization.json"
+  ],
+  "exam": {
+    "numQuestions": 30,
+    "minutes": 60,
+    "pointsCorrect": 1,
+    "pointsWrong": -0.33,
+    "pointsBlank": 0,
+    "scaleTo": 30,
+    "passMark": 18
+  }
+}

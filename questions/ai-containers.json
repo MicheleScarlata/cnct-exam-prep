@@ -1,0 +1,332 @@
+[
+  {
+    "id": "ai-containers-01",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "What is the basic difference between containers and virtual machines?",
+    "options": [
+      "Containers emulate the hardware, virtual machines don't",
+      "Containers need a hypervisor, virtual machines don't",
+      "Containers run any operating system, virtual machines only Linux",
+      "Containers share the host kernel, virtual machines have their own"
+    ],
+    "answer": 3,
+    "explanation": "A container is a group of isolated processes on the host. There is no guest OS and no hardware emulation. (Notes, section 8.6)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-02",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "What do Linux cgroups do?",
+    "options": [
+      "They limit and measure resources per process group",
+      "They give each group of processes its own view of the system",
+      "They package an application with its dependencies",
+      "They assign containers to the machines of a cluster"
+    ],
+    "answer": 0,
+    "explanation": "The separate view of the system comes from namespaces. Cgroups control how much is used, namespaces what is visible. (Notes, section 8.2)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-03",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "Two cgroups have CPU weights 1 and 3. When does the second group get three times the CPU time of the first?",
+    "options": [
+      "Always, even when the first group is idle",
+      "Only when both compete for the CPU",
+      "Never, because weights affect only memory",
+      "Only when the second group exceeds its limit"
+    ],
+    "answer": 1,
+    "explanation": "Weights are a priority, not a limit. Without contention, a group can use more than its share. (Notes, section 8.2)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-04",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "Which namespace gives each container its own IP addresses, routing table and firewall rules?",
+    "options": [
+      "UTS namespace",
+      "IPC namespace",
+      "Mount namespace",
+      "Network namespace"
+    ],
+    "answer": 3,
+    "explanation": "UTS isolates the hostname, IPC the communication between processes, and mount the file system view. (Notes, section 8.3)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-05",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "Which namespace lets a container have its own hostname?",
+    "options": [
+      "User namespace",
+      "UTS namespace",
+      "PID namespace",
+      "Network namespace"
+    ],
+    "answer": 1,
+    "explanation": "UTS namespaces isolate the hostname and the NIS domain name. (Notes, section 8.3)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-06",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "A process is root inside a container but an unprivileged user on the host. Which mechanism makes this possible?",
+    "options": [
+      "User namespaces",
+      "PID namespaces",
+      "CPU cgroups",
+      "Mount namespaces"
+    ],
+    "answer": 0,
+    "explanation": "User IDs inside the namespace are mapped to different IDs outside, which limits the damage if the process escapes. (Notes, section 8.3)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-07",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "How is a container's network namespace typically connected to the host?",
+    "options": [
+      "With a physical network card for each container",
+      "With a veth pair attached to a software bridge",
+      "With a shared memory segment",
+      "With a trunk port on the physical switch"
+    ],
+    "answer": 1,
+    "explanation": "One end of the virtual Ethernet pair is inside the container and the other is in the host namespace. (Notes, section 8.3)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-08",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "Which namespace allows a process to have PID 1 in a container and a different PID on the host?",
+    "options": [
+      "User namespace",
+      "Cgroup namespace",
+      "IPC namespace",
+      "PID namespace"
+    ],
+    "answer": 3,
+    "explanation": "Each PID namespace has its own process tree, starting from an init-like process. (Notes, section 8.3)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-09",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "Why does a container start much faster than a virtual machine?",
+    "options": [
+      "It keeps all its files in memory",
+      "It uses a more powerful physical processor",
+      "It doesn't have to boot an operating system",
+      "It skips the creation of any isolation"
+    ],
+    "answer": 2,
+    "explanation": "Starting a container means starting processes with the right namespaces and cgroups on a kernel that is already running. (Notes, section 8.6)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-10",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "When is a virtual machine a better choice than a container?",
+    "options": [
+      "When many small services must run on one server",
+      "When instances must start in a few milliseconds",
+      "When memory usage must be as low as possible",
+      "When workloads need different kernels or stronger isolation"
+    ],
+    "answer": 3,
+    "explanation": "The hypervisor separates the kernels. Density, low overhead and fast start are strengths of containers. (Notes, section 8.6)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-11",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "What is a typical problem of a monolithic application?",
+    "options": [
+      "Its components communicate only through the network",
+      "Each component needs its own database",
+      "Scaling one function means replicating everything",
+      "It needs an orchestrator to be started"
+    ],
+    "answer": 2,
+    "explanation": "Components are tightly coupled, so they can't be scaled or updated separately. (Notes, section 8.7)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-12",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "What is a cost of moving from a monolith to microservices?",
+    "options": [
+      "All the services must be updated at the same time",
+      "Components must call each other over the network",
+      "All the services must use the same database",
+      "A single service can't be replicated"
+    ],
+    "answer": 1,
+    "explanation": "Function calls inside a process become network calls, and this requires service discovery, load balancing and failure handling. (Notes, section 8.8)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-13",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "In Docker, what is the relationship between an image and a container?",
+    "options": [
+      "A container is a running instance of an image",
+      "An image is a running instance of a container",
+      "A container is a text file used to build an image",
+      "An image is a server that stores containers"
+    ],
+    "answer": 0,
+    "explanation": "The image is a read-only template. The text file used to build it is the Dockerfile. (Notes, section 8.10)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-14",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "What is the advantage of building Docker images in layers?",
+    "options": [
+      "Each layer can run on a different operating system",
+      "Each layer runs as a separate container",
+      "Unchanged layers can be reused in later builds",
+      "The layers can be modified while the container runs"
+    ],
+    "answer": 2,
+    "explanation": "Only the changed layers need to be rebuilt or transferred. (Notes, section 8.10)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-15",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "What does the Docker daemon do?",
+    "options": [
+      "It stores and distributes images to all users",
+      "It builds images and runs containers on the host",
+      "It distributes containers over a cluster of machines",
+      "It translates system calls for the guest OS"
+    ],
+    "answer": 1,
+    "explanation": "It receives commands from the client through an API. Images are distributed by a registry. (Notes, section 8.10)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-16",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "What is the smallest unit that can be deployed in Kubernetes?",
+    "options": [
+      "Pod",
+      "Container",
+      "Node",
+      "Deployment"
+    ],
+    "answer": 0,
+    "explanation": "A pod contains one or more containers that run on the same node. (Notes, section 8.13)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-17",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "Which statement about the containers in the same pod is correct?",
+    "options": [
+      "They run on the same node and can share network and volumes",
+      "They can be placed on different nodes to balance the load",
+      "Each one has its own IP address in the cluster",
+      "They must all be created from the same image"
+    ],
+    "answer": 0,
+    "explanation": "This allows patterns such as a sidecar container that collects the logs of the main one. (Notes, section 8.13)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-18",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "Why does Kubernetes use Services in front of pods?",
+    "options": [
+      "Pods are replaced often and their IP addresses change",
+      "Pods can't receive traffic on TCP ports",
+      "Pods can contain only one container",
+      "Pods need a Service in order to be scheduled"
+    ],
+    "answer": 0,
+    "explanation": "A Service offers a stable address and DNS name, and balances traffic among the pods selected by label. (Notes, section 8.13)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-19",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "Which component of the Kubernetes control plane stores the state of the cluster?",
+    "options": [
+      "kubelet",
+      "kube-scheduler",
+      "etcd",
+      "kube-proxy"
+    ],
+    "answer": 2,
+    "explanation": "etcd is a key-value store. The scheduler assigns pods to nodes, while kubelet and kube-proxy run on the nodes. (Notes, section 8.12)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-20",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "What does the kubelet do?",
+    "options": [
+      "It chooses on which node each new pod should run",
+      "It keeps the pods assigned to its node running",
+      "It exposes the Kubernetes API to users",
+      "It stores the container images of the cluster"
+    ],
+    "answer": 1,
+    "explanation": "It runs on each node and receives pod specifications from the API server. (Notes, section 8.12)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-21",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "A Deployment declares 4 replicas and one pod fails. What happens?",
+    "options": [
+      "The administrator must start a new pod manually",
+      "The Deployment lowers its target to 3",
+      "Kubernetes creates a new pod to return to 4",
+      "All 4 pods are stopped and started again"
+    ],
+    "answer": 2,
+    "explanation": "Configuration is declarative: controllers compare the actual state with the desired one and correct the difference. (Notes, section 8.15)",
+    "verified": false
+  },
+  {
+    "id": "ai-containers-22",
+    "source": "ai",
+    "topic": "Containers",
+    "question": "How does a rolling update avoid downtime?",
+    "options": [
+      "It stops all old pods before starting the new ones",
+      "It runs two full versions and then switches the traffic",
+      "It updates the containers without restarting them",
+      "It replaces pods gradually, while enough healthy ones stay available"
+    ],
+    "answer": 3,
+    "explanation": "Running two complete versions and switching between them is a blue-green deployment. (Notes, section 8.15)",
+    "verified": false
+  }
+]

@@ -1,0 +1,257 @@
+[
+  {
+    "id": "ai-lans-vlans-01",
+    "source": "ai",
+    "topic": "LANs and VLANs",
+    "question": "Which device separates collision domains but not broadcast domains?",
+    "options": [
+      "Hub",
+      "Repeater",
+      "Router",
+      "Switch"
+    ],
+    "answer": 3,
+    "explanation": "Hubs and repeaters keep a single collision domain. Routers also separate broadcast domains. (Notes, section 4.2)",
+    "verified": false
+  },
+  {
+    "id": "ai-lans-vlans-02",
+    "source": "ai",
+    "topic": "LANs and VLANs",
+    "question": "A switch with no VLANs connects 3 hubs, and each hub connects 4 hosts. How many collision and broadcast domains are there?",
+    "options": [
+      "3 collision domains and 1 broadcast domain",
+      "1 collision domain and 3 broadcast domains",
+      "12 collision domains and 1 broadcast domain",
+      "3 collision domains and 3 broadcast domains"
+    ],
+    "answer": 0,
+    "explanation": "Each switch port, with its hub, is one collision domain. Without routers or VLANs, broadcasts reach everyone. (Notes, section 4.3)",
+    "verified": false
+  },
+  {
+    "id": "ai-lans-vlans-03",
+    "source": "ai",
+    "topic": "LANs and VLANs",
+    "question": "What does it mean that Ethernet bridges are transparent?",
+    "options": [
+      "End systems work in the same way whether bridges are present or not",
+      "Frames cross the bridge without being stored in memory",
+      "The bridge forwards every frame on all its ports",
+      "The bridge replaces the MAC addresses with its own"
+    ],
+    "answer": 0,
+    "explanation": "Frame formats and addresses stay the same and hosts need no configuration. (Notes, section 4.5)",
+    "verified": false
+  },
+  {
+    "id": "ai-lans-vlans-04",
+    "source": "ai",
+    "topic": "LANs and VLANs",
+    "question": "Which field does a bridge use to fill its filtering database?",
+    "options": [
+      "Destination MAC address",
+      "Source IP address",
+      "Source MAC address",
+      "EtherType"
+    ],
+    "answer": 2,
+    "explanation": "In backward learning, a frame from S arriving on port P means that S can be reached through P. The destination address is used for forwarding instead. (Notes, section 4.7)",
+    "verified": false
+  },
+  {
+    "id": "ai-lans-vlans-05",
+    "source": "ai",
+    "topic": "LANs and VLANs",
+    "question": "A bridge receives a valid frame on port 1 and its filtering database says that the destination is on port 1. What does it do?",
+    "options": [
+      "It sends the frame back on port 1",
+      "It floods the frame on all the other ports",
+      "It discards the frame",
+      "It deletes the entry and learns it again"
+    ],
+    "answer": 2,
+    "explanation": "The destination is on the same segment, so it has already received the frame. (Notes, section 4.6)",
+    "verified": false
+  },
+  {
+    "id": "ai-lans-vlans-06",
+    "source": "ai",
+    "topic": "LANs and VLANs",
+    "question": "What does a bridge do with a frame whose destination MAC address is not in the filtering database?",
+    "options": [
+      "It discards it and notifies the sender",
+      "It sends it on all ports except the one it arrived on",
+      "It sends an ARP request to find the right port",
+      "It keeps it until the address is learned"
+    ],
+    "answer": 1,
+    "explanation": "This flooding is normal in the learning phase, right after the bridge starts. (Notes, section 4.6)",
+    "verified": false
+  },
+  {
+    "id": "ai-lans-vlans-07",
+    "source": "ai",
+    "topic": "LANs and VLANs",
+    "question": "What is the purpose of the ageing timer in the filtering database?",
+    "options": [
+      "Limiting how long a frame waits in the queue",
+      "Removing entries of stations that moved or went silent",
+      "Deciding when to run the spanning tree again",
+      "Blocking ports that receive too many errors"
+    ],
+    "answer": 1,
+    "explanation": "Entries typically expire after 300 seconds, and every new frame from that address resets the timer. (Notes, section 4.6)",
+    "verified": false
+  },
+  {
+    "id": "ai-lans-vlans-08",
+    "source": "ai",
+    "topic": "LANs and VLANs",
+    "question": "What does an attacker obtain with MAC flooding?",
+    "options": [
+      "The switch assigns the attacker the address of the router",
+      "The switch disables the spanning tree algorithm",
+      "The switch blocks every port except the attacker's",
+      "The switch forwards frames on many ports, like a hub"
+    ],
+    "answer": 3,
+    "explanation": "The filtering database fills with fake addresses, so real destinations become unknown and their frames are flooded. (Notes, section 4.7)",
+    "verified": false
+  },
+  {
+    "id": "ai-lans-vlans-09",
+    "source": "ai",
+    "topic": "LANs and VLANs",
+    "question": "Why can Ethernet frames circulate forever in a network with loops?",
+    "options": [
+      "The frame has no time-to-live field",
+      "The frame has no source address",
+      "Switches change the checksum at every hop",
+      "Switches don't store frames before sending them"
+    ],
+    "answer": 0,
+    "explanation": "Nothing in the frame makes it expire, so loops must be removed from the topology. (Notes, section 4.8)",
+    "verified": false
+  },
+  {
+    "id": "ai-lans-vlans-10",
+    "source": "ai",
+    "topic": "LANs and VLANs",
+    "question": "What does the spanning tree algorithm do?",
+    "options": [
+      "It finds the shortest path between each pair of hosts",
+      "It disables redundant links, so that no loops remain",
+      "It balances traffic over all the available links",
+      "It assigns each port to the correct VLAN"
+    ],
+    "answer": 1,
+    "explanation": "The active links form a tree. The others stay available as a backup in case of failure. (Notes, section 4.9)",
+    "verified": false
+  },
+  {
+    "id": "ai-lans-vlans-11",
+    "source": "ai",
+    "topic": "LANs and VLANs",
+    "question": "N separate LANs must each reach M rack rooms. How many switches are needed with physical separation, without VLANs?",
+    "options": [
+      "N + M",
+      "M",
+      "N × M",
+      "N × (M − 1)"
+    ],
+    "answer": 2,
+    "explanation": "Every LAN needs its own switch in each room. N × (M − 1) is the number of links between switches. (Notes, section 4.11)",
+    "verified": false
+  },
+  {
+    "id": "ai-lans-vlans-12",
+    "source": "ai",
+    "topic": "LANs and VLANs",
+    "question": "Two hosts are connected to the same switch but belong to different VLANs. What do they need to communicate?",
+    "options": [
+      "A device that routes at layer 3",
+      "A trunk link between their two ports",
+      "A static entry in the filtering database",
+      "A shared broadcast domain"
+    ],
+    "answer": 0,
+    "explanation": "Layer 2 frames never cross from one VLAN to another, even inside the same switch. (Notes, section 4.13)",
+    "verified": false
+  },
+  {
+    "id": "ai-lans-vlans-13",
+    "source": "ai",
+    "topic": "LANs and VLANs",
+    "question": "What is a one-arm router?",
+    "options": [
+      "A router with a default route only",
+      "A switch that also runs a routing protocol",
+      "A router serving several VLANs on one interface",
+      "A router reserved for a single VLAN"
+    ],
+    "answer": 2,
+    "explanation": "The interface is divided into subinterfaces, one per VLAN, over a trunk link. (Notes, section 4.13)",
+    "verified": false
+  },
+  {
+    "id": "ai-lans-vlans-14",
+    "source": "ai",
+    "topic": "LANs and VLANs",
+    "question": "Why does each VLAN normally correspond to a different IP subnet?",
+    "options": [
+      "ARP broadcasts don't cross VLAN boundaries",
+      "The VLAN identifier is copied into the IP address",
+      "Switches check the IP prefix before forwarding",
+      "DHCP servers can't serve more than one subnet"
+    ],
+    "answer": 0,
+    "explanation": "Hosts in the same subnet expect to resolve each other with ARP, which works only within a broadcast domain. (Notes, section 4.13)",
+    "verified": false
+  },
+  {
+    "id": "ai-lans-vlans-15",
+    "source": "ai",
+    "topic": "LANs and VLANs",
+    "question": "How does IEEE 802.1Q mark the VLAN of a frame?",
+    "options": [
+      "With a 4-byte tag at the end of the frame",
+      "With a 12-byte tag before the destination MAC address",
+      "With a reserved value in the source MAC address",
+      "With a 4-byte tag after the source MAC address"
+    ],
+    "answer": 3,
+    "explanation": "The tag starts with the value 0x8100 and contains the priority and a 12-bit VLAN identifier. (Notes, section 4.14)",
+    "verified": false
+  },
+  {
+    "id": "ai-lans-vlans-16",
+    "source": "ai",
+    "topic": "LANs and VLANs",
+    "question": "What distinguishes an access port from a trunk port?",
+    "options": [
+      "An access port connects switches, a trunk port connects end hosts",
+      "An access port carries untagged frames, a trunk port carries tagged frames",
+      "An access port belongs to all VLANs, a trunk port to only one",
+      "An access port works at layer 3, a trunk port at layer 2"
+    ],
+    "answer": 1,
+    "explanation": "Hosts on access ports know nothing about VLANs. Trunks carry several VLANs, usually between switches. (Notes, section 4.15)",
+    "verified": false
+  },
+  {
+    "id": "ai-lans-vlans-17",
+    "source": "ai",
+    "topic": "LANs and VLANs",
+    "question": "Can a broadcast storm in one VLAN affect another VLAN?",
+    "options": [
+      "Yes, because broadcasts are copied to all VLANs",
+      "No, because VLANs are completely independent",
+      "No, because trunk ports discard broadcasts",
+      "Yes, because they can share the same trunk links"
+    ],
+    "answer": 3,
+    "explanation": "The frames stay in their own VLAN, but they can still use up the capacity of shared links. (Notes, section 4.18)",
+    "verified": false
+  }
+]

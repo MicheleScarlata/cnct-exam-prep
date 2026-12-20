@@ -1,0 +1,242 @@
+[
+  {
+    "id": "ai-virtualization-01",
+    "source": "ai",
+    "topic": "Virtualization",
+    "question": "What is the guest OS?",
+    "options": [
+      "The operating system inside a virtual machine",
+      "The operating system that runs on the physical machine",
+      "The software that assigns hardware to virtual machines",
+      "The operating system used to manage the hypervisor remotely"
+    ],
+    "answer": 0,
+    "explanation": "The operating system on the physical machine, when there is one, is the host OS. (Notes, section 7.3)",
+    "verified": false
+  },
+  {
+    "id": "ai-virtualization-02",
+    "source": "ai",
+    "topic": "Virtualization",
+    "question": "How does virtualization improve the use of hardware?",
+    "options": [
+      "Several workloads share one physical server",
+      "Each application receives its own dedicated physical server",
+      "The physical processor runs at a higher frequency",
+      "The guest operating systems share a single kernel"
+    ],
+    "answer": 0,
+    "explanation": "This is called consolidation, and it improves the return on investment. Sharing a kernel is a feature of containers. (Notes, section 7.2)",
+    "verified": false
+  },
+  {
+    "id": "ai-virtualization-03",
+    "source": "ai",
+    "topic": "Virtualization",
+    "question": "What is live migration?",
+    "options": [
+      "Copying the image of a stopped virtual machine to another host",
+      "Updating the guest operating system without restarting it",
+      "Converting a physical server into a virtual machine",
+      "Moving a running virtual machine to another host"
+    ],
+    "answer": 3,
+    "explanation": "CPU state and memory pages are transferred while the service stays available, for example to do maintenance on the host. (Notes, section 7.4)",
+    "verified": false
+  },
+  {
+    "id": "ai-virtualization-04",
+    "source": "ai",
+    "topic": "Virtualization",
+    "question": "What is VM sprawl?",
+    "options": [
+      "The uncontrolled growth of unused virtual machines",
+      "The slowdown caused by too many active virtual machines",
+      "The spread of malware from one virtual machine to another",
+      "The distribution of a virtual machine over several hosts"
+    ],
+    "answer": 0,
+    "explanation": "Preventing it is one of the tasks of management tools. (Notes, section 7.4)",
+    "verified": false
+  },
+  {
+    "id": "ai-virtualization-05",
+    "source": "ai",
+    "topic": "Virtualization",
+    "question": "What distinguishes a type 1 hypervisor?",
+    "options": [
+      "It runs as an application on a host OS",
+      "It can run only one virtual machine",
+      "It runs directly on the hardware",
+      "It requires modified guest operating systems"
+    ],
+    "answer": 2,
+    "explanation": "Type 2 hypervisors are the ones that run on top of a conventional host OS. (Notes, section 7.5)",
+    "verified": false
+  },
+  {
+    "id": "ai-virtualization-06",
+    "source": "ai",
+    "topic": "Virtualization",
+    "question": "Which product is a type 2 hypervisor?",
+    "options": [
+      "VMware ESXi",
+      "Microsoft Hyper-V",
+      "VMware vSphere",
+      "VirtualBox"
+    ],
+    "answer": 3,
+    "explanation": "VirtualBox runs as an application on Linux, macOS and Windows. ESXi, the core of vSphere, and Hyper-V are type 1. (Notes, section 7.10)",
+    "verified": false
+  },
+  {
+    "id": "ai-virtualization-07",
+    "source": "ai",
+    "topic": "Virtualization",
+    "question": "Why is I/O usually slower with a type 2 hypervisor?",
+    "options": [
+      "Guests can access the physical devices directly",
+      "Only one virtual machine at a time can use the disk",
+      "Requests have to pass through the host operating system",
+      "Virtual disks are stored on remote servers"
+    ],
+    "answer": 2,
+    "explanation": "The additional layer adds latency. Type 1 hypervisors control the hardware directly. (Notes, section 7.5)",
+    "verified": false
+  },
+  {
+    "id": "ai-virtualization-08",
+    "source": "ai",
+    "topic": "Virtualization",
+    "question": "A host with 128 GB of RAM runs eight virtual machines configured with 24 GB each. What is this?",
+    "options": [
+      "A mistake, because the hypervisor can't start all the machines",
+      "VM sprawl, because the machines are more than the host needs",
+      "Over-allocation, which works if not all machines peak at the same time",
+      "Paravirtualization, because the guests know the real memory"
+    ],
+    "answer": 2,
+    "explanation": "The total is 192 GB, more than the physical memory. It needs monitoring, because simultaneous peaks degrade performance. (Notes, section 7.5)",
+    "verified": false
+  },
+  {
+    "id": "ai-virtualization-09",
+    "source": "ai",
+    "topic": "Virtualization",
+    "question": "In a microkernelized hypervisor, where are the device drivers?",
+    "options": [
+      "In the hypervisor itself",
+      "In a privileged parent partition",
+      "In each guest virtual machine",
+      "In the firmware of the server"
+    ],
+    "answer": 1,
+    "explanation": "The hypervisor stays small and handles isolation, CPU and memory. Hyper-V uses this design. (Notes, section 7.6)",
+    "verified": false
+  },
+  {
+    "id": "ai-virtualization-10",
+    "source": "ai",
+    "topic": "Virtualization",
+    "question": "What is the security advantage of a microkernelized hypervisor over a monolithic one?",
+    "options": [
+      "Guests can't communicate with devices",
+      "Less code runs with the highest privilege",
+      "Guest operating systems don't need updates",
+      "Each guest has its own copy of the hypervisor"
+    ],
+    "answer": 1,
+    "explanation": "Drivers and the I/O stack are moved out of the hypervisor, at the cost of more communication steps. (Notes, section 7.6)",
+    "verified": false
+  },
+  {
+    "id": "ai-virtualization-11",
+    "source": "ai",
+    "topic": "Virtualization",
+    "question": "With full virtualization and binary translation, what happens when a guest executes a sensitive instruction?",
+    "options": [
+      "The guest replaces it with an explicit call to the hypervisor",
+      "The hypervisor makes it act only on virtual state",
+      "The processor executes it directly on the physical state",
+      "The virtual machine is stopped with an error"
+    ],
+    "answer": 1,
+    "explanation": "The guest doesn't know that it is virtualized. An explicit call is a hypercall, used in paravirtualization. (Notes, section 7.8)",
+    "verified": false
+  },
+  {
+    "id": "ai-virtualization-12",
+    "source": "ai",
+    "topic": "Virtualization",
+    "question": "What does paravirtualization require?",
+    "options": [
+      "A processor with VT-x or AMD-V",
+      "A host OS identical to the guest OS",
+      "A guest OS modified to call the hypervisor",
+      "A hypervisor that emulates every instruction"
+    ],
+    "answer": 2,
+    "explanation": "The guest uses hypercalls instead of sensitive instructions. This reduces translation but limits compatibility. (Notes, section 7.8)",
+    "verified": false
+  },
+  {
+    "id": "ai-virtualization-13",
+    "source": "ai",
+    "topic": "Virtualization",
+    "question": "In hardware-assisted virtualization, what is a VM-exit?",
+    "options": [
+      "The shutdown of a virtual machine requested by its user",
+      "The switch from guest to hypervisor on a sensitive instruction",
+      "The return of control from the hypervisor to the guest",
+      "The removal of a virtual machine from a cluster"
+    ],
+    "answer": 1,
+    "explanation": "The processor triggers it automatically. The hypervisor handles the event and resumes the guest with a VM-entry. (Notes, section 7.8)",
+    "verified": false
+  },
+  {
+    "id": "ai-virtualization-14",
+    "source": "ai",
+    "topic": "Virtualization",
+    "question": "A guest executes CLI to disable interrupts. Why must the hypervisor not let it act on the physical processor?",
+    "options": [
+      "It would permanently damage the interrupt controller",
+      "It would reveal to the guest the memory of the host",
+      "It would force the guest to restart",
+      "It would also affect the host and the other guests"
+    ],
+    "answer": 3,
+    "explanation": "The hypervisor changes only a virtual interrupt flag of that guest. (Notes, section 7.8)",
+    "verified": false
+  },
+  {
+    "id": "ai-virtualization-15",
+    "source": "ai",
+    "topic": "Virtualization",
+    "question": "What distinguishes VDI from remote desktop services such as RDS?",
+    "options": [
+      "VDI gives each user a virtual machine, RDS shares one server",
+      "VDI runs the desktop on the user's computer, RDS on a server",
+      "VDI delivers single applications, RDS delivers whole desktops",
+      "VDI is managed by a cloud provider, RDS by the user"
+    ],
+    "answer": 0,
+    "explanation": "Both run on central servers. When a cloud provider manages the infrastructure, it is Desktop-as-a-Service. (Notes, section 7.9)",
+    "verified": false
+  },
+  {
+    "id": "ai-virtualization-16",
+    "source": "ai",
+    "topic": "Virtualization",
+    "question": "What is KVM?",
+    "options": [
+      "A type 2 hypervisor for Windows and macOS",
+      "A protocol to access remote desktops",
+      "A tool to run containers without a kernel",
+      "A kernel module that makes Linux a hypervisor"
+    ],
+    "answer": 3,
+    "explanation": "It relies on the hardware extensions of the processor, such as Intel VT and AMD-V. (Notes, section 7.10)",
+    "verified": false
+  }
+]

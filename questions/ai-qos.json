@@ -1,0 +1,272 @@
+[
+  {
+    "id": "ai-qos-01",
+    "source": "ai",
+    "topic": "Quality of Service",
+    "question": "A signal has a maximum frequency of 4 kHz. What is the minimum sampling frequency for a faithful reconstruction?",
+    "options": [
+      "8 kHz",
+      "4 kHz",
+      "2 kHz",
+      "16 kHz"
+    ],
+    "answer": 0,
+    "explanation": "The Nyquist rate is twice the highest frequency in the signal. (Notes, section 5.2)",
+    "verified": false
+  },
+  {
+    "id": "ai-qos-02",
+    "source": "ai",
+    "topic": "Quality of Service",
+    "question": "A signal is sampled at 8 kHz with 256 quantization levels. What is the raw bit rate?",
+    "options": [
+      "8 kbps",
+      "64 kbps",
+      "2048 kbps",
+      "32 kbps"
+    ],
+    "answer": 1,
+    "explanation": "256 levels need log2(256) = 8 bits per sample, and 8000 × 8 = 64 000 bps. (Notes, section 5.2)",
+    "verified": false
+  },
+  {
+    "id": "ai-qos-03",
+    "source": "ai",
+    "topic": "Quality of Service",
+    "question": "What is the effect of increasing the number of bits per sample?",
+    "options": [
+      "Lower quantization error and lower bit rate",
+      "No quantization error and higher bit rate",
+      "Lower quantization error and higher bit rate",
+      "Higher quantization error and higher bit rate"
+    ],
+    "answer": 2,
+    "explanation": "The error gets smaller but never disappears, and the bit rate is R = fs · b. (Notes, section 5.2)",
+    "verified": false
+  },
+  {
+    "id": "ai-qos-04",
+    "source": "ai",
+    "topic": "Quality of Service",
+    "question": "What distinguishes lossy from lossless compression?",
+    "options": [
+      "Lossy compression allows the exact original to be rebuilt",
+      "Lossy compression always gives smaller compression factors",
+      "Lossy compression works only on text and program files",
+      "Lossy compression discards details that people hardly perceive"
+    ],
+    "answer": 3,
+    "explanation": "The original can only be rebuilt approximately, in exchange for much higher compression factors. (Notes, section 5.3)",
+    "verified": false
+  },
+  {
+    "id": "ai-qos-05",
+    "source": "ai",
+    "topic": "Quality of Service",
+    "question": "Which type of redundancy does a video codec exploit when it encodes only the difference from a predicted frame?",
+    "options": [
+      "Spatial redundancy",
+      "Statistical multiplexing",
+      "Quantization noise",
+      "Temporal redundancy"
+    ],
+    "answer": 3,
+    "explanation": "Consecutive frames are similar. Spatial redundancy is the similarity between neighbouring pixels of the same frame. (Notes, section 5.3)",
+    "verified": false
+  },
+  {
+    "id": "ai-qos-06",
+    "source": "ai",
+    "topic": "Quality of Service",
+    "question": "What is jitter?",
+    "options": [
+      "The variation of packet delay",
+      "The average one-way delay",
+      "The percentage of lost packets",
+      "The time needed to transmit a packet"
+    ],
+    "answer": 0,
+    "explanation": "Jitter distorts the timing of a stream, because packets arrive at irregular intervals. (Notes, section 5.5)",
+    "verified": false
+  },
+  {
+    "id": "ai-qos-07",
+    "source": "ai",
+    "topic": "Quality of Service",
+    "question": "A receiver buffers packets to remove jitter before playing them. What is the side effect?",
+    "options": [
+      "Higher packet loss in the routers",
+      "Higher end-to-end delay",
+      "Lower audio quality",
+      "Higher bit rate on the network"
+    ],
+    "answer": 1,
+    "explanation": "Early packets wait for late ones. This is fine for streaming but can be a problem for a phone call. (Notes, section 5.7)",
+    "verified": false
+  },
+  {
+    "id": "ai-qos-08",
+    "source": "ai",
+    "topic": "Quality of Service",
+    "question": "Above which one-way delay does a voice conversation start to suffer?",
+    "options": [
+      "About 10 ms",
+      "About 150 ms",
+      "About 1 second",
+      "About 5 seconds"
+    ],
+    "answer": 1,
+    "explanation": "Beyond roughly 100–150 ms, people start talking over each other. (Notes, section 5.5)",
+    "verified": false
+  },
+  {
+    "id": "ai-qos-09",
+    "source": "ai",
+    "topic": "Quality of Service",
+    "question": "Which fields form the five-tuple that identifies a flow?",
+    "options": [
+      "Source and destination IP, source and destination port, transport protocol",
+      "Source and destination MAC, source and destination IP, VLAN",
+      "Source and destination IP, time to live, type of service, protocol",
+      "Source and destination port, sequence number, window, protocol"
+    ],
+    "answer": 0,
+    "explanation": "Reading the ports means looking beyond the IP header, which makes classification expensive and often requires dedicated hardware. (Notes, section 5.9)",
+    "verified": false
+  },
+  {
+    "id": "ai-qos-10",
+    "source": "ai",
+    "topic": "Quality of Service",
+    "question": "Why are content addressable memories (CAM) used for packet classification?",
+    "options": [
+      "They are cheaper and larger than ordinary memories",
+      "They keep the packets in the order in which they arrived",
+      "They find a matching entry by content, fast enough for line rate",
+      "They store the packets while the link is busy"
+    ],
+    "answer": 2,
+    "explanation": "A memory location is found by its content instead of by an address. (Notes, section 5.9)",
+    "verified": false
+  },
+  {
+    "id": "ai-qos-11",
+    "source": "ai",
+    "topic": "Quality of Service",
+    "question": "What is the main risk of priority queuing?",
+    "options": [
+      "High-priority packets are delayed by low-priority ones",
+      "Packets of the same queue are sent out of order",
+      "Queues with large packets get less bandwidth",
+      "Low-priority queues may never be served"
+    ],
+    "answer": 3,
+    "explanation": "The scheduler always serves the highest non-empty queue, so continuous high-priority traffic causes starvation. (Notes, section 5.10)",
+    "verified": false
+  },
+  {
+    "id": "ai-qos-12",
+    "source": "ai",
+    "topic": "Quality of Service",
+    "question": "Two queues always have packets: one with 1500-byte packets, the other with 500-byte packets. With round robin, how is the bandwidth shared?",
+    "options": [
+      "Both queues get the same bandwidth",
+      "The second queue gets three times as much as the first",
+      "The first queue gets three times as much as the second",
+      "The first queue gets all the bandwidth"
+    ],
+    "answer": 2,
+    "explanation": "Round robin sends one packet per queue each turn, so it is fair in packets and not in bytes. (Notes, section 5.10)",
+    "verified": false
+  },
+  {
+    "id": "ai-qos-13",
+    "source": "ai",
+    "topic": "Quality of Service",
+    "question": "How does fair queuing stay fair when packets have different sizes?",
+    "options": [
+      "It splits all packets into blocks of equal size",
+      "It sends packets in order of computed virtual finish time",
+      "It serves each queue for a number of packets equal to its weight",
+      "It discards packets larger than the average"
+    ],
+    "answer": 1,
+    "explanation": "It emulates bit-by-bit round robin, so packet length is taken into account. (Notes, section 5.10)",
+    "verified": false
+  },
+  {
+    "id": "ai-qos-14",
+    "source": "ai",
+    "topic": "Quality of Service",
+    "question": "What is the difference between shaping and policing?",
+    "options": [
+      "Shaping delays excess packets, policing discards or marks them",
+      "Shaping discards excess packets, policing delays them",
+      "Shaping works on flows, policing works on routes",
+      "Shaping is done by routers, policing by end hosts"
+    ],
+    "answer": 0,
+    "explanation": "Both make traffic conform to a profile. A token bucket can be used for either. (Notes, section 5.11)",
+    "verified": false
+  },
+  {
+    "id": "ai-qos-15",
+    "source": "ai",
+    "topic": "Quality of Service",
+    "question": "In a token bucket, what does the size of the bucket determine?",
+    "options": [
+      "The average rate",
+      "The maximum packet delay",
+      "The maximum burst",
+      "The number of queues"
+    ],
+    "answer": 2,
+    "explanation": "The average rate is set by how fast tokens arrive in the bucket. (Notes, section 5.11)",
+    "verified": false
+  },
+  {
+    "id": "ai-qos-16",
+    "source": "ai",
+    "topic": "Quality of Service",
+    "question": "A token bucket receives 1 Mb of tokens per second and holds at most 5 Mb. It is full when an application starts sending at 2 Mbps. How long can it keep that rate?",
+    "options": [
+      "2.5 seconds",
+      "5 seconds",
+      "10 seconds",
+      "1 second"
+    ],
+    "answer": 1,
+    "explanation": "The bucket empties at 2 − 1 = 1 Mb per second, so 5 Mb last 5 seconds. (Notes, section 5.11)",
+    "verified": false
+  },
+  {
+    "id": "ai-qos-17",
+    "source": "ai",
+    "topic": "Quality of Service",
+    "question": "Why is IntServ not practical in large public networks?",
+    "options": [
+      "Every router must keep state for each flow",
+      "It can't guarantee quality to individual flows",
+      "It requires all applications to use TCP",
+      "It treats all the packets in the same way"
+    ],
+    "answer": 0,
+    "explanation": "IntServ does give guarantees per flow with RSVP, but this doesn't scale to large numbers of flows. (Notes, section 5.12)",
+    "verified": false
+  },
+  {
+    "id": "ai-qos-18",
+    "source": "ai",
+    "topic": "Quality of Service",
+    "question": "What does DiffServ offer?",
+    "options": [
+      "Guaranteed bandwidth for each single application",
+      "Resource reservation along the path with RSVP",
+      "The same treatment for all packets, in order of arrival",
+      "Different treatment for a small number of traffic classes"
+    ],
+    "answer": 3,
+    "explanation": "Routers read the DS field and need no per-flow state. This scales well, but gives no end-to-end guarantee to a single application. (Notes, section 5.12)",
+    "verified": false
+  }
+]

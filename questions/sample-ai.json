@@ -1,0 +1,104 @@
+[
+  {
+    "id": "sample-ai-01",
+    "source": "ai",
+    "topic": "Transport",
+    "question": "In TCP Tahoe, what happens to the congestion window after a retransmission timeout?",
+    "options": [
+      "It is halved",
+      "It is reset to 1 MSS",
+      "It stays the same",
+      "It is doubled"
+    ],
+    "answer": 1,
+    "explanation": "After a timeout, Tahoe sets ssthresh = cwnd/2, resets cwnd to 1 MSS and restarts slow start."
+  },
+  {
+    "id": "sample-ai-02",
+    "source": "ai",
+    "topic": "Transport",
+    "question": "What does the TCP receive window field advertise?",
+    "options": [
+      "The congestion level of the network",
+      "The number of segments already acknowledged",
+      "The free buffer space at the receiver",
+      "The round-trip time estimate"
+    ],
+    "answer": 2,
+    "explanation": "The receive window is used for flow control: the sender must not have more unacknowledged bytes in flight than the receiver's advertised window."
+  },
+  {
+    "id": "sample-ai-03",
+    "source": "ai",
+    "topic": "Addressing",
+    "question": "How long is an IPv6 address?",
+    "options": ["32 bits", "64 bits", "48 bits", "128 bits"],
+    "answer": 3,
+    "explanation": "IPv6 addresses are 128 bits long, usually written as eight groups of four hexadecimal digits."
+  },
+  {
+    "id": "sample-ai-04",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "The count-to-infinity problem typically affects:",
+    "options": [
+      "Distance-vector protocols",
+      "Link-state protocols",
+      "Static routing",
+      "Spanning Tree Protocol"
+    ],
+    "answer": 0,
+    "explanation": "Distance-vector routers only know their neighbours' distances, so bad news spreads slowly. Split horizon and poison reverse reduce the problem."
+  },
+  {
+    "id": "sample-ai-05",
+    "source": "ai",
+    "topic": "Application",
+    "question": "Which transport and port do ordinary DNS queries use by default?",
+    "options": ["TCP 80", "UDP 53", "UDP 67", "TCP 443"],
+    "answer": 1,
+    "explanation": "Standard DNS queries use UDP port 53. TCP 53 is used for large responses and zone transfers."
+  },
+  {
+    "id": "sample-ai-06",
+    "source": "ai",
+    "topic": "Application",
+    "question": "What does HTTP status code 404 mean?",
+    "options": [
+      "Internal server error",
+      "Moved permanently",
+      "Not found",
+      "Unauthorized"
+    ],
+    "answer": 2,
+    "explanation": "404 Not Found: the server cannot find the requested resource."
+  },
+  {
+    "id": "sample-ai-07",
+    "source": "ai",
+    "topic": "Link layer",
+    "question": "How does a learning switch fill its forwarding table?",
+    "options": [
+      "From the source MAC addresses of incoming frames",
+      "From the destination MAC addresses of incoming frames",
+      "By running ARP",
+      "From routing protocol updates"
+    ],
+    "answer": 0,
+    "explanation": "The switch records which port each source MAC address was seen on. Frames to unknown destinations are flooded."
+  },
+  {
+    "id": "sample-ai-08",
+    "source": "ai",
+    "topic": "Addressing",
+    "question": "What is the main purpose of NAT in home networks?",
+    "options": [
+      "Encrypting traffic to the ISP",
+      "Assigning IP addresses dynamically",
+      "Translating hostnames to IP addresses",
+      "Letting many hosts share one public IPv4 address"
+    ],
+    "answer": 3,
+    "explanation": "NAT (usually with port translation, NAPT) maps many private addresses to a single public address, which saves IPv4 space."
+  }
+]

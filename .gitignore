@@ -1,0 +1,11 @@
+# Plan (not committed)
+PLAN.md
+
+# Course material / past exams: kept local, not published
+sources/
+
+.DS_Store
+
+# Local tools
+.claude/
+.impeccable/

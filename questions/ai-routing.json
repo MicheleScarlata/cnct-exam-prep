@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ai-routing-01",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "What is the difference between routing and forwarding?",
+    "options": [
+      "Routing computes the paths, forwarding applies them to packets",
+      "Routing works inside an AS, forwarding works between ASes",
+      "Routing is done by hosts, forwarding is done by routers",
+      "Routing uses MAC addresses, forwarding uses IP addresses"
+    ],
+    "answer": 0,
+    "explanation": "Routing is a proactive activity that fills the tables. Forwarding happens on the fly for every packet and relies on those tables. (Notes, section 2.1)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-02",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "Which equation does a distance vector router i use to compute its distance to destination d?",
+    "options": [
+      "Di(d) = max over neighbours j of c(i,j) + Dj(d)",
+      "Di(d) = sum over neighbours j of c(i,j) · Dj(d)",
+      "Di(d) = min over neighbours j of Dj(d) − c(i,j)",
+      "Di(d) = min over neighbours j of c(i,j) + Dj(d)"
+    ],
+    "answer": 3,
+    "explanation": "This is the Bellman–Ford equation: the cost to reach a neighbour plus the neighbour's own distance, minimised over all neighbours. (Notes, section 2.3)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-03",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "Router A has links of cost 1 to B and cost 4 to C. B announces distance 7 to network X, and C announces distance 3. What does A conclude?",
+    "options": [
+      "Distance 8, through B",
+      "Distance 3, through C",
+      "Distance 11, through B",
+      "Distance 7, through C"
+    ],
+    "answer": 3,
+    "explanation": "Through B the cost is 1 + 7 = 8, through C it is 4 + 3 = 7. The minimum is 7. (Notes, section 2.3)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-04",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "What is the root cause of count-to-infinity in distance vector routing?",
+    "options": [
+      "Routers flood their updates to the whole network",
+      "Routers know distances but not the network topology",
+      "Routers compute shortest paths with Dijkstra's algorithm",
+      "Routers send updates only when the topology changes"
+    ],
+    "answer": 1,
+    "explanation": "Without the topology, a router can't tell that a neighbour's route actually passes through itself. (Notes, section 2.4)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-05",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "Router C reaches destination A through neighbour B. With plain split horizon, what does C do?",
+    "options": [
+      "It doesn't announce A to B",
+      "It announces A to B with infinite cost",
+      "It announces A only to B",
+      "It ignores new routes to A for a fixed time"
+    ],
+    "answer": 0,
+    "explanation": "Plain split horizon omits the route. Announcing it with infinite cost is split horizon with poisoned reverse, and ignoring routes for a time is path hold down. (Notes, section 2.4)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-06",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "What does split horizon fail to prevent?",
+    "options": [
+      "Loops between two directly connected routers",
+      "Announcing a route to the neighbour it came from",
+      "Loops involving more than two routers in a mesh",
+      "Distance vectors being sent to neighbours"
+    ],
+    "answer": 2,
+    "explanation": "It stops two-node loops, but longer loops can still form in mesh topologies. (Notes, section 2.4)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-07",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "What is the main drawback of path hold down?",
+    "options": [
+      "It requires every router to know the topology",
+      "It doubles the size of the routing table",
+      "It increases convergence time",
+      "It works only with link state protocols"
+    ],
+    "answer": 2,
+    "explanation": "During the hold-down period the router refuses alternative routes, including legitimate ones. (Notes, section 2.4)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-08",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "How does path vector routing avoid loops?",
+    "options": [
+      "A router accepts only routes with fewer than 16 hops",
+      "Every router computes the same shortest path tree",
+      "A router discards any announcement whose path already contains itself",
+      "Every announcement expires after a fixed number of seconds"
+    ],
+    "answer": 2,
+    "explanation": "Each announcement carries the ordered list of nodes in the path, so a loop is visible immediately. (Notes, section 2.6)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-09",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "In link state routing, what does a router flood to all the others?",
+    "options": [
+      "The state and cost of its own adjacent links",
+      "Its complete routing table",
+      "Its distances to all known destinations",
+      "The shortest path tree it has computed"
+    ],
+    "answer": 0,
+    "explanation": "Each LSA contains only local information. Every router then builds the full topology from all the LSAs. (Notes, section 2.7)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-10",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "Why are routing loops rare in link state routing?",
+    "options": [
+      "Every LSA includes the full path to the destination",
+      "Routers never announce routes back to where they learned them",
+      "The metric has a maximum value that stops loops",
+      "All routers compute paths from the same topology database"
+    ],
+    "answer": 3,
+    "explanation": "Loops can appear only for a short time, while databases are not yet aligned. (Notes, section 2.7)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-11",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "What is the complexity of Dijkstra's algorithm, with L links and N nodes?",
+    "options": [
+      "O(N³)",
+      "O(L log N)",
+      "O(L + N²)",
+      "O(2^N)"
+    ],
+    "answer": 1,
+    "explanation": "O(N²) to O(N³) is instead the worst-case convergence of distance vector algorithms. (Notes, section 2.7)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-12",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "At each step, which node does Dijkstra's algorithm move to the set of definitive nodes?",
+    "options": [
+      "The tentative node with the fewest neighbours",
+      "The tentative node with the smallest distance from the source",
+      "The neighbour reached through the cheapest single link",
+      "The tentative node with the largest distance from the source"
+    ],
+    "answer": 1,
+    "explanation": "The smallest tentative distance can't be improved any more, because link costs are not negative. (Notes, section 2.7)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-13",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "What is the price of strictly hierarchical routing?",
+    "options": [
+      "Some paths are not optimal",
+      "Every router must store the whole topology",
+      "Inter-area routing traffic becomes very high",
+      "Addresses can be assigned without any structure"
+    ],
+    "answer": 0,
+    "explanation": "Hiding the details of other areas gives maximum scalability, but packets may take detours. It also requires addresses that follow the hierarchy. (Notes, section 2.8)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-14",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "Why doesn't routing between autonomous systems always choose the shortest path?",
+    "options": [
+      "It can't measure the number of ASes in a path",
+      "It uses only static routes set by IANA",
+      "It follows policies that reflect commercial agreements",
+      "It changes path at random to balance the load"
+    ],
+    "answer": 2,
+    "explanation": "Exterior routing selects preferred routes, and agreements between ASes can override technical metrics. (Notes, section 2.11)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-15",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "Which prefix aggregates exactly 195.1.2.0/24 and 195.1.3.0/24?",
+    "options": [
+      "195.1.2.0/23",
+      "195.1.0.0/22",
+      "195.1.2.0/25",
+      "195.1.3.0/23"
+    ],
+    "answer": 0,
+    "explanation": "The two /24 differ only in the last bit of the third byte. 195.1.0.0/22 would also include .0 and .1, and 195.1.3.0/23 is not a valid network identifier. (Notes, section 2.12)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-16",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "What characterises a Tier 1 provider?",
+    "options": [
+      "It buys full transit from at least one larger provider",
+      "It reaches the whole Internet without paying anyone for transit",
+      "It offers Internet access directly to homes",
+      "It runs the Internet exchange point of a country"
+    ],
+    "answer": 1,
+    "explanation": "Tier 2 providers buy partial transit, and Tier 3 providers buy full transit. (Notes, section 2.12)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-17",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "In RIP, what does a distance of 16 hops mean?",
+    "options": [
+      "The route must be confirmed by a second neighbour",
+      "The route goes through another autonomous system",
+      "The update has to be fragmented",
+      "The destination is unreachable"
+    ],
+    "answer": 3,
+    "explanation": "RIP allows at most 15 hops, which also limits how long it counts to infinity. (Notes, section 2.15)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-18",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "How often does RIP send its distance vector?",
+    "options": [
+      "Every 3 minutes",
+      "Only when a route changes",
+      "Every 30 seconds",
+      "Every 5 seconds"
+    ],
+    "answer": 2,
+    "explanation": "Updates are periodic. Convergence typically takes about three minutes. (Notes, section 2.15)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-19",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "Which algorithm and which structure does OSPF use?",
+    "options": [
+      "Distance vector, with a maximum of 15 hops",
+      "Path vector, with explicit AS paths",
+      "Link state, with a single flat domain",
+      "Link state, with the domain divided into areas"
+    ],
+    "answer": 3,
+    "explanation": "OSPF runs Dijkstra on the link state database and uses areas to limit the size of tables and the amount of routing traffic. (Notes, section 2.15)",
+    "verified": false
+  },
+  {
+    "id": "ai-routing-20",
+    "source": "ai",
+    "topic": "Routing",
+    "question": "Which statement about BGP is correct?",
+    "options": [
+      "It runs over UDP and sends its table every 30 seconds",
+      "It runs over TCP and sends updates only after changes",
+      "It discovers its neighbours automatically by broadcast",
+      "It requires its peers to be directly connected"
+    ],
+    "answer": 1,
+    "explanation": "BGP neighbours are configured explicitly and can be several hops apart. (Notes, section 2.16)",
+    "verified": false
+  }
+]

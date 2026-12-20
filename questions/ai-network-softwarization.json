@@ -1,0 +1,272 @@
+[
+  {
+    "id": "ai-network-softwarization-01",
+    "source": "ai",
+    "topic": "Network Softwarization",
+    "question": "Which plane of a network device computes routes and installs forwarding entries?",
+    "options": [
+      "Data plane",
+      "Management plane",
+      "Application plane",
+      "Control plane"
+    ],
+    "answer": 3,
+    "explanation": "The data plane applies those entries to each packet. The management plane is used to configure the device. (Notes, section 9.1)",
+    "verified": false
+  },
+  {
+    "id": "ai-network-softwarization-02",
+    "source": "ai",
+    "topic": "Network Softwarization",
+    "question": "An administrator logs in to a router and configures a static route and an access list. Which plane is involved?",
+    "options": [
+      "Data plane",
+      "Control plane",
+      "Forwarding plane",
+      "Management plane"
+    ],
+    "answer": 3,
+    "explanation": "It contains the functions for configuration and monitoring, and works at slower timescales. (Notes, section 9.1)",
+    "verified": false
+  },
+  {
+    "id": "ai-network-softwarization-03",
+    "source": "ai",
+    "topic": "Network Softwarization",
+    "question": "What is the basic idea of SDN?",
+    "options": [
+      "Replacing all physical switches with virtual machines",
+      "Giving every switch a complete copy of the control logic",
+      "Separating control from forwarding, in software",
+      "Encrypting the traffic between all network devices"
+    ],
+    "answer": 2,
+    "explanation": "Devices focus on fast forwarding, while external software decides how they should behave. (Notes, section 9.2)",
+    "verified": false
+  },
+  {
+    "id": "ai-network-softwarization-04",
+    "source": "ai",
+    "topic": "Network Softwarization",
+    "question": "In SDN, what does it mean that control is logically centralized?",
+    "options": [
+      "It acts as one, even if it runs on several servers",
+      "It must run on a single physical server",
+      "It runs separately in every switch",
+      "It is placed at the geographic center of the network"
+    ],
+    "answer": 0,
+    "explanation": "Several controller instances can cooperate and share state, for robustness and scalability. (Notes, section 9.2)",
+    "verified": false
+  },
+  {
+    "id": "ai-network-softwarization-05",
+    "source": "ai",
+    "topic": "Network Softwarization",
+    "question": "Between which elements does the southbound interface operate?",
+    "options": [
+      "Controller and network applications",
+      "Controller and forwarding devices",
+      "Two cooperating controllers",
+      "Two neighbouring switches"
+    ],
+    "answer": 1,
+    "explanation": "Applications use the northbound interface, and controllers talk to each other through the east and westbound ones. (Notes, section 9.2)",
+    "verified": false
+  },
+  {
+    "id": "ai-network-softwarization-06",
+    "source": "ai",
+    "topic": "Network Softwarization",
+    "question": "A network application asks the SDN controller to isolate two groups of hosts. Which interface does it use?",
+    "options": [
+      "Southbound",
+      "Eastbound",
+      "Westbound",
+      "Northbound"
+    ],
+    "answer": 3,
+    "explanation": "It is often a REST API or a library. The controller then translates the request into rules for the switches. (Notes, section 9.4)",
+    "verified": false
+  },
+  {
+    "id": "ai-network-softwarization-07",
+    "source": "ai",
+    "topic": "Network Softwarization",
+    "question": "What is the big switch abstraction?",
+    "options": [
+      "One large physical switch replaces all the others",
+      "Applications see the whole network as one logical switch",
+      "All the traffic passes through a central switch",
+      "Each application controls a different switch"
+    ],
+    "answer": 1,
+    "explanation": "The internal topology is hidden, and the controller computes the actual paths and rules. (Notes, section 9.3)",
+    "verified": false
+  },
+  {
+    "id": "ai-network-softwarization-08",
+    "source": "ai",
+    "topic": "Network Softwarization",
+    "question": "A distributed SDN controller must keep working during a network partition. What does it usually give up?",
+    "options": [
+      "The separation of control and data planes",
+      "Immediate consistency between its replicas",
+      "The ability to answer requests",
+      "The replication of the state"
+    ],
+    "answer": 1,
+    "explanation": "By the CAP theorem, consistency and availability can't both be guaranteed during a partition. Controllers often choose eventual consistency. (Notes, section 9.3)",
+    "verified": false
+  },
+  {
+    "id": "ai-network-softwarization-09",
+    "source": "ai",
+    "topic": "Network Softwarization",
+    "question": "In OpenFlow, what typically happens when a packet matches no installed rule, in a context-based approach?",
+    "options": [
+      "The switch sends it to the controller",
+      "The switch floods it on all the ports except the input one",
+      "The switch computes a route with OSPF",
+      "The switch asks the sender to transmit it again"
+    ],
+    "answer": 0,
+    "explanation": "The following packets of the same flow then match the new rule and are handled directly by the switch. (Notes, section 9.5)",
+    "verified": false
+  },
+  {
+    "id": "ai-network-softwarization-10",
+    "source": "ai",
+    "topic": "Network Softwarization",
+    "question": "What is a disadvantage of installing flow rules reactively?",
+    "options": [
+      "The first packets of each flow are delayed",
+      "The flow table fills with rules that are never used",
+      "The switch can't apply different rules to different flows",
+      "All the rules must be known before traffic arrives"
+    ],
+    "answer": 0,
+    "explanation": "The switch has to wait for the controller. The advantage is that only the rules that are needed get installed. (Notes, section 9.6)",
+    "verified": false
+  },
+  {
+    "id": "ai-network-softwarization-11",
+    "source": "ai",
+    "topic": "Network Softwarization",
+    "question": "The connection to the controller is lost. Which approach keeps more traffic working?",
+    "options": [
+      "Reactive, because the switches create their own rules",
+      "Reactive, because it uses fewer rules",
+      "Proactive, because the rules are already in the switches",
+      "Neither, because switches stop forwarding immediately"
+    ],
+    "answer": 2,
+    "explanation": "With reactive installation, only the flows covered by rules that already exist can be forwarded. (Notes, section 9.6)",
+    "verified": false
+  },
+  {
+    "id": "ai-network-softwarization-12",
+    "source": "ai",
+    "topic": "Network Softwarization",
+    "question": "Why are aggregated flow rules preferred in backbone networks?",
+    "options": [
+      "They allow a different policy for every connection",
+      "They don't need any match condition",
+      "The number of flows is too large for a rule each",
+      "They work without a flow table"
+    ],
+    "answer": 2,
+    "explanation": "Wildcards and prefixes cover many flows with one entry. Fine-grained rules suit campus networks and data centers. (Notes, section 9.7)",
+    "verified": false
+  },
+  {
+    "id": "ai-network-softwarization-13",
+    "source": "ai",
+    "topic": "Network Softwarization",
+    "question": "A packet matches two entries of an OpenFlow table. Which one is applied?",
+    "options": [
+      "The one installed first",
+      "The one with the highest priority",
+      "The one with the most counters",
+      "Both, in order of installation"
+    ],
+    "answer": 1,
+    "explanation": "Priority is an explicit field of each entry. Ties between equal priorities should be avoided. (Notes, section 9.8)",
+    "verified": false
+  },
+  {
+    "id": "ai-network-softwarization-14",
+    "source": "ai",
+    "topic": "Network Softwarization",
+    "question": "A switch has these rules: priority 100, destination 10.1.1.1, output port 1; priority 0, any packet, send to controller. What happens to a packet for 10.1.1.2?",
+    "options": [
+      "It is sent to port 1",
+      "It is discarded",
+      "It is sent to the controller",
+      "It is sent to all ports"
+    ],
+    "answer": 2,
+    "explanation": "It doesn't match the first rule, so it falls to the default rule with priority 0. (Notes, section 9.8)",
+    "verified": false
+  },
+  {
+    "id": "ai-network-softwarization-15",
+    "source": "ai",
+    "topic": "Network Softwarization",
+    "question": "What is a service function chain?",
+    "options": [
+      "An ordered series of functions that traffic crosses",
+      "A backup path used when a network function fails",
+      "A list of the applications installed on a controller",
+      "A group of identical firewalls that share the load"
+    ],
+    "answer": 0,
+    "explanation": "An example is firewall, then intrusion detection, then WAN accelerator. (Notes, section 9.10)",
+    "verified": false
+  },
+  {
+    "id": "ai-network-softwarization-16",
+    "source": "ai",
+    "topic": "Network Softwarization",
+    "question": "What is the goal of NFV?",
+    "options": [
+      "Separating the control plane from the data plane",
+      "Running network functions as software on standard servers",
+      "Building faster hardware for each network function",
+      "Moving network functions into end users' devices"
+    ],
+    "answer": 1,
+    "explanation": "Separating the planes is the goal of SDN. The two are independent but work well together, for example to steer traffic among virtual functions. (Notes, section 9.11)",
+    "verified": false
+  },
+  {
+    "id": "ai-network-softwarization-17",
+    "source": "ai",
+    "topic": "Network Softwarization",
+    "question": "In the ETSI NFV framework, which component handles the lifecycle of a virtualized network function, such as instantiation, scaling and healing?",
+    "options": [
+      "Virtualized infrastructure manager (VIM)",
+      "NFV orchestrator (NFVO)",
+      "NFV infrastructure (NFVI)",
+      "VNF manager (VNFM)"
+    ],
+    "answer": 3,
+    "explanation": "The VIM manages compute, storage and network resources, and the NFVO coordinates complete network services. (Notes, section 9.12)",
+    "verified": false
+  },
+  {
+    "id": "ai-network-softwarization-18",
+    "source": "ai",
+    "topic": "Network Softwarization",
+    "question": "In the ETSI NFV framework, what does the orchestrator (NFVO) do?",
+    "options": [
+      "It combines VNFs into complete network services",
+      "It allocates the virtual storage of a single server",
+      "It executes the network functions on the hardware",
+      "It restarts a single network function after a fault"
+    ],
+    "answer": 0,
+    "explanation": "Allocation is done by the VIM, execution by the NFVI, and healing by the VNFM. (Notes, section 9.12)",
+    "verified": false
+  }
+]
