@@ -272,7 +272,7 @@ function sessionSummary(mode, available, wanted, mistakes) {
   if (mode === "browse") return plural(available, "question");
   if (!(wanted > 0)) return "Enter how many questions you want.";
   if (wanted > available) return `Only ${plural(available, "question")} available, so you'll get ${available} instead of ${wanted}.`;
-  return wanted === available ? `All ${plural(available, "question")}` : `${wanted} of ${available} questions, picked at random`;
+  return wanted === available ? `All ${plural(available, "question")}` : `${wanted} of ${available} questions, ${mode === "practice" ? "new and missed ones first" : "picked at random"}`;
 }
 
 function scoringInfo(mode) {
@@ -289,7 +289,16 @@ function startFromSetup() {
   if (mode === "browse") return startSession(mode, pool.map(makeItem), null);
   const n = Math.min(parseInt($("#opt-count").value, 10) || 1, pool.length);
   const minutes = parseFloat($("#opt-minutes").value) || config.exam.minutes;
-  startSession(mode, shuffle(pool).slice(0, n).map(makeShuffledItem), mode === "exam" ? minutes : null);
+  const picked = mode === "practice" ? pickForPractice(pool, n) : shuffle(pool).slice(0, n);
+  startSession(mode, picked.map(makeShuffledItem), mode === "exam" ? minutes : null);
+}
+
+// Questions never seen or in the mistakes list come first; known ones only fill the gaps.
+function pickForPractice(pool, n) {
+  const due = (q) => !stats[q.id]?.seen || stats[q.id].mistake;
+  const random = shuffle(pool);
+  const picked = [...random.filter(due), ...random.filter((q) => !due(q))].slice(0, n);
+  return shuffle(picked); // so the known ones aren't all at the end
 }
 
 /* ---------- Session items ---------- */

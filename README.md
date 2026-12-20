@@ -10,7 +10,7 @@ It works on both **computer and phone**, right in the browser. There is nothing 
 
 1. Open the website and choose a mode:
    - **Exam simulation**: 30 questions in 60 minutes, with your score at the end
-   - **Practice**: see the correct answer and an explanation after each question
+   - **Practice**: see the correct answer and an explanation after each question. New questions and the ones you missed come first
    - **Browse questions**: read through the questions without answering
    - **Review mistakes**: try again the questions you got wrong
 2. If you like, open **Filters and length** to choose the topics and the number of questions.
