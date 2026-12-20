@@ -213,8 +213,9 @@ div.option { border-color: var(--line); }
 .option.wrong .mark, .feedback.bad strong { color: var(--bad); }
 
 .feedback { max-width: 65ch; margin-top: 1.25rem; scroll-margin-bottom: 7rem; text-wrap: pretty; }
-.meta { margin: 1.25rem 0 0; color: var(--muted); font-size: var(--small); }
-.tag + .tag { margin-left: 1rem; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin: 1.25rem 0 0; color: var(--muted); font-size: var(--small); }
+.quiz-head .tag + .tag { margin-left: 1rem; }
+.report { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); font-size: var(--small); text-underline-offset: 0.2em; }
 .tag.unverified { color: var(--warn); font-weight: 600; }
 
 .quiz-nav {

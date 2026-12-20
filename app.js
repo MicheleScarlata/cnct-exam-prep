@@ -5,6 +5,7 @@
 const STATS_KEY = "cnct-exam-prep:stats:v1";
 const SHOW_ANSWERS_KEY = "cnct-exam-prep:show-answers";
 const LETTERS = "ABCDEFGHI";
+const NEW_ISSUE_URL = "https://github.com/MicheleScarlata/cnct-exam-prep/issues/new";
 const LOW_TIME = 300; // the timer turns red for the last 5 minutes
 const DEFAULT_EXAM = {
   numQuestions: 30, minutes: 60,
@@ -314,6 +315,22 @@ function tagsFor(q) {
   ].filter(Boolean);
 }
 
+// Opens a GitHub issue with the question already filled in. It contains the answer,
+// so show it only once the answer is revealed.
+function reportLink(q) {
+  const body = [
+    `**Question:** ${q.question}`,
+    `**Answer marked as correct:** ${q.options[q.answer]}`,
+    `**Where:** \`${q.id}\` in \`questions/${q._file}\``,
+    "**What is wrong, and how do you know?**\n\n",
+  ].join("\n\n");
+  const params = new URLSearchParams({ title: `Mistake in ${q.id}`, body });
+  return el("a", {
+    class: "report", href: `${NEW_ISSUE_URL}?${params}`, target: "_blank", rel: "noopener",
+    title: "Opens GitHub in a new tab. You need a GitHub account.",
+  }, "Report a mistake");
+}
+
 // Answer area, shared by the quiz screen and the review list.
 // reveal: colour right/wrong. onpick(position): makes the options clickable.
 function answerArea(item, { reveal, onpick }) {
@@ -344,7 +361,7 @@ function renderQuestion() {
   $("#q-progress").textContent = `${idx + 1} / ${items.length}`;
   $("#btn-overview").setAttribute("aria-label", `${position}. Show all questions`);
   if ($("#q-live").textContent !== position) $("#q-live").textContent = position;
-  $("#q-tags").replaceChildren(...tagsFor(q));
+  $("#q-tags").replaceChildren(...tagsFor(q), ...(reveal ? [reportLink(q)] : []));
   $("#q-text").textContent = q.question;
 
   // Re-rendering replaces the buttons, so put keyboard focus back on the same one.
@@ -583,7 +600,8 @@ function reviewCard(it, i) {
       el("strong", { text: `${i + 1}. ${label}` }), el("span", {}, tagsFor(q))),
     el("p", { class: "q-text", text: q.question }),
     answerArea(it, { reveal: true, onpick: null }),
-    q.explanation ? el("p", { class: "explanation", text: q.explanation }) : null
+    q.explanation ? el("p", { class: "explanation", text: q.explanation }) : null,
+    reportLink(q)
   );
 }
 
@@ -636,8 +654,8 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
     moveInOptions(k === "arrowdown" ? 1 : -1);
   } else if (k === "enter") {
-    // Let Enter press the focused button, but a second Enter on your answer goes on instead of clearing it.
-    if (e.target.matches("button:not(.option.selected)")) return;
+    // Let Enter press the focused button or link, but a second Enter on your answer goes on instead of clearing it.
+    if (e.target.matches("a, button:not(.option.selected)")) return;
     e.preventDefault();
     if (!e.repeat) next();
   } else if (k === "q") { e.preventDefault(); openOverview(); }

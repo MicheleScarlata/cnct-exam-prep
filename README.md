@@ -39,6 +39,6 @@ IPv4, Routing, IPv6, LANs and VLANs, Quality of Service, Cloud Computing, Virtua
 - These are not real past exam questions.
 - This is a student project, not affiliated with Politecnico di Torino.
 
-Found a mistake? [Open an issue](https://github.com/MicheleScarlata/cnct-exam-prep/issues).
+Found a mistake? Use the **Report a mistake** link under the answer. It opens a GitHub issue with the question already filled in, so you need a GitHub account.
 
 If the site helped you, [follow me on GitHub](https://github.com/MicheleScarlata) to see other sites I might make for future exams.
